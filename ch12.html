@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 12 章 保費分攤法 PAA｜IFRS 17 與 TW-ICS 精算實務</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('notes:theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=ffd5af7f">
+<link rel="stylesheet" href="assets/ifrs.css?v=340f8653"><script>window.SHEETS={"ch12-cl": {"id": "ch12-cl", "title": "已發生理賠負債：鏈梯法估 IBNR，再折現加 RA", "rows": 19, "cols": 9, "cells": {"A1": "事故年度 \\ 發展年", "B1": 1, "C1": 2, "D1": 3, "E1": 4, "F1": 5, "G1": "已付累計", "H1": "最終賠款", "I1": "應提存準備（未付）", "A2": 2022, "B2": 1000, "C2": 1800, "D2": 2100, "E2": 2200, "F2": 2230, "A3": 2023, "B3": 1100, "C3": 2000, "D3": 2350, "E3": 2460, "A4": 2024, "B4": 1200, "C4": 2150, "D4": 2500, "A5": 2025, "B5": 1300, "C5": 2380, "A6": 2026, "B6": 1400, "A7": "合計", "A8": "發展因子 f（加權平均）", "A9": "累積到最終的因子", "F9": 1, "A11": "未來日曆年", "B11": "預期支付", "C11": "折現因子（2%，年底）", "D11": "現值", "A12": 2027, "A13": 2028, "A14": 2029, "A15": 2030, "A16": "合計", "A18": "LIC 的 RA（占現值）", "B18": 0.06, "A19": "LIC＝現值＋RA"}, "targets": {"B8": "=SUM(C2:C5)/SUM(B2:B5)", "C8": "=SUM(D2:D4)/SUM(C2:C4)", "D8": "=SUM(E2:E3)/SUM(D2:D3)", "E8": "=F2/E2", "E9": "=E8*F9", "D9": "=D8*E9", "C9": "=C8*D9", "B9": "=B8*C9", "F3": "=E3*E$8", "E4": "=D4*D$8", "D5": "=C5*C$8", "C6": "=B6*B$8", "G2": "=F2", "G3": "=E3", "G4": "=D4", "G5": "=C5", "G6": "=B6", "H2": "=F2", "I2": "=H2-G2", "I7": "=SUM(I2:I6)", "B12": "=(F3-E3)+(E4-D4)+(D5-C5)+(C6-B6)", "B13": "=(F4-E4)+(E5-D5)+(D6-C6)", "B14": "=(F5-E5)+(E6-D6)", "B15": "=F6-E6", "C12": "=1.02^-(A12-2026)", "D12": "=B12*C12", "B16": "=SUM(B12:B15)", "D16": "=SUM(D12:D15)", "D18": "=B18*D16", "D19": "=D16+D18", "F4": "=E4*E$8", "E5": "=D5*D$8", "F5": "=E5*E$8", "D6": "=C6*C$8", "E6": "=D6*D$8", "F6": "=E6*E$8", "H3": "=F3", "H4": "=F4", "H5": "=F5", "H6": "=F6", "I3": "=H3-G3", "I4": "=H4-G4", "I5": "=H5-G5", "I6": "=H6-G6", "C13": "=1.02^-(A13-2026)", "C14": "=1.02^-(A14-2026)", "C15": "=1.02^-(A15-2026)", "D13": "=B13*C13", "D14": "=B14*C14", "D15": "=B15*C15"}, "fmt": {"B2:H6": "#,##0.00", "I2:I7": "#,##0.00", "B8:F9": "0.00000", "B12:B16": "#,##0.00", "C12:C15": "0.000000", "D12:D19": "#,##0.00", "B18": "0%"}, "style": {"A1:I1": "head", "A11:D11": "head", "A7:A9": "bold", "A16": "bold", "A18:A19": "bold"}, "widths": {"A": 200, "B": 95, "C": 95, "D": 95, "E": 95, "F": 95, "G": 95, "H": 100, "I": 120}, "hints": {"B8": "第 1→2 年的因子：第 2 年有資料的事故年度（2022～2025），第 2 年合計 ÷ 第 1 年合計。", "E8": "最後一個因子只有 2022 年一筆資料。", "E9": "累積因子由右往左連乘：第 5 年為 1，第 4 年＝f₄×1……", "C6": "右下角用因子往右推：下一年＝今年 × 當年的因子。B$8 要鎖列不鎖欄，向右填滿時才會換成 C$8、D$8。", "G2": "每個事故年度最新一格（對角線）就是目前已付累計。", "B12": "2027 年要付的是每個事故年度「下一格減這一格」，也就是下一條對角線的增量。", "C12": "假設在年底支付，用 2% 折現。"}, "xlsx": "xlsx/ch12-cl.xlsx"}, "ch12-paa": {"id": "ch12-paa", "title": "保費分攤法：一年期火險的 LRC、收入與虧損測試", "rows": 22, "cols": 5, "cells": {"A1": "保費（期初收）", "B1": 1200, "A2": "取得成本（期初付）", "B2": 120, "A3": "保障月數", "B3": 12, "A5": "月份", "B5": "當月保險收入", "C5": "取得成本攤銷", "D5": "月底 LRC（未扣取得成本）", "E5": "月底淨 LRC", "A6": 1, "A7": 2, "A8": 3, "A9": 4, "A10": 5, "A11": 6, "A12": 7, "A13": 8, "A14": 9, "A15": 10, "A16": 11, "A17": 12, "A19": "第 3 個月底：剩餘保障的履約現金流量（重估）", "B19": 830, "A20": "第 3 個月底的淨 LRC", "A21": "虧損性合約的損失", "A22": "前 3 個月的保險服務收入合計"}, "targets": {"B6": "=$B$1/$B$3", "C6": "=$B$2/$B$3", "D6": "=$B$1-SUM($B$6:B6)", "E6": "=D6-($B$2-SUM($C$6:C6))", "B20": "=E8", "B21": "=MAX(B19-B20,0)", "B22": "=SUM(B6:B8)", "B7": "=$B$1/$B$3", "B8": "=$B$1/$B$3", "B9": "=$B$1/$B$3", "B10": "=$B$1/$B$3", "B11": "=$B$1/$B$3", "B12": "=$B$1/$B$3", "B13": "=$B$1/$B$3", "B14": "=$B$1/$B$3", "B15": "=$B$1/$B$3", "B16": "=$B$1/$B$3", "B17": "=$B$1/$B$3", "C7": "=$B$2/$B$3", "C8": "=$B$2/$B$3", "C9": "=$B$2/$B$3", "C10": "=$B$2/$B$3", "C11": "=$B$2/$B$3", "C12": "=$B$2/$B$3", "C13": "=$B$2/$B$3", "C14": "=$B$2/$B$3", "C15": "=$B$2/$B$3", "C16": "=$B$2/$B$3", "C17": "=$B$2/$B$3", "D7": "=$B$1-SUM($B$6:B7)", "D8": "=$B$1-SUM($B$6:B8)", "D9": "=$B$1-SUM($B$6:B9)", "D10": "=$B$1-SUM($B$6:B10)", "D11": "=$B$1-SUM($B$6:B11)", "D12": "=$B$1-SUM($B$6:B12)", "D13": "=$B$1-SUM($B$6:B13)", "D14": "=$B$1-SUM($B$6:B14)", "D15": "=$B$1-SUM($B$6:B15)", "D16": "=$B$1-SUM($B$6:B16)", "D17": "=$B$1-SUM($B$6:B17)", "E7": "=D7-($B$2-SUM($C$6:C7))", "E8": "=D8-($B$2-SUM($C$6:C8))", "E9": "=D9-($B$2-SUM($C$6:C9))", "E10": "=D10-($B$2-SUM($C$6:C10))", "E11": "=D11-($B$2-SUM($C$6:C11))", "E12": "=D12-($B$2-SUM($C$6:C12))", "E13": "=D13-($B$2-SUM($C$6:C13))", "E14": "=D14-($B$2-SUM($C$6:C14))", "E15": "=D15-($B$2-SUM($C$6:C15))", "E16": "=D16-($B$2-SUM($C$6:C16))", "E17": "=D17-($B$2-SUM($C$6:C17))"}, "fmt": {"B1:B2": "#,##0", "B6:E17": "#,##0.00", "B19:B22": "#,##0.00"}, "style": {"A5:E5": "head", "A19:A22": "bold"}, "widths": {"A": 240, "B": 110, "C": 110, "D": 120, "E": 120}, "hints": {"B6": "依時間經過平均認列：保費 ÷ 12。", "C6": "取得成本同樣依時間攤銷（若選擇費用化，這一欄就是 0、第一個月一次費用化）。", "D6": "LRC＝已收保費 − 已認列收入。SUM($B$6:B6) 的起點固定、終點跟著列移動。", "E6": "淨 LRC＝LRC − 尚未攤銷的取得成本。", "B21": "重估的履約現金流量超過帳面 LRC，差額就是損失。"}, "xlsx": "xlsx/ch12-paa.xlsx"}};</script><script defer src="assets/sheet.js?v=60230a3a"></script><script defer src="assets/ifrs.js?v=674d7edf"></script>
+</head><body data-page="ch12" data-mode="course" data-course="ifrs17" data-key="ifrs17">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="topbar"><a class="brand" href="index.html" aria-label="IFRS 17 與 TW-ICS 精算實務｜課程筆記首頁"><span>IFRS 17 與 TW-ICS 精算實務</span><span class="sub">｜課程筆記</span></a>
+<div class="pickers"><label for="unitSelect">選擇單元</label><select id="unitSelect" aria-label="選擇單元"><option value="index.html">首頁：課程介紹與使用說明</option><option value="exam.html">工具：測驗模式</option><option value="notes.html">工具：我的重點與筆記</option><option value="ch01.html">第 1 章　利率與現金流折現</option><option value="ch02.html">第 2 章　債券、殖利率曲線與利率風險</option><option value="ch03.html">第 3 章　存活模型與生命表</option><option value="ch04.html">第 4 章　壽險與年金的精算現值</option><option value="ch05.html">第 5 章　保費：等價原則、淨保費與總保費</option><option value="ch06.html">第 6 章　責任準備金</option><option value="ch07.html">第 7 章　精算假設與敏感度</option><option value="ch08.html">第 8 章　IFRS 17 架構</option><option value="ch09.html">第 9 章　履約現金流量與折現率</option><option value="ch10.html">第 10 章　風險調整</option><option value="ch11.html">第 11 章　CSM 與一般衡量模型</option><option value="ch12.html" selected>第 12 章　保費分攤法 PAA</option><option value="ch13.html">第 13 章　變動收費法 VFA</option><option value="ch14.html">第 14 章　再保險、OCI 選擇權、財報表達與過渡</option><option value="ch15.html">第 15 章　各類保險商品的 IFRS 17 評價實作</option><option value="ch16.html">第 16 章　TW-ICS 資本適足制度</option><option value="ch17.html">第 17 章　資產負債管理與台灣壽險業的利率、匯率問題</option><option value="ch18.html">第 18 章　接軌實務與 2026 現況</option><option value="ch19.html">第 19 章　題庫、面試與英文速查</option></select></div></header>
+<main class="wrap" id="main"><nav class="crumbs" aria-label="目前位置"><a href="index.html">首頁</a><span class="sep">›</span><span>課程筆記</span><span class="sep">›</span><span>第 12 章</span></nav><header class="ch-head"><p class=eyebrow>第 12 章</p><h1>保費分攤法 PAA</h1><p class="ch-meta"><span>6 節</span><span>2 個 Excel 練習</span><span>3 題練習</span><span>閱讀約 11 分鐘</span></p><details class="ch-toc"><summary>本章目錄（6 節）</summary><ol><li><a href="#s12-1"><span>12.1</span>適用條件</a></li><li><a href="#s12-2"><span>12.2</span>PAA 下的 LRC</a></li><li><a href="#s12-3"><span>12.3</span>PAA 也要做虧損測試</a></li><li><a href="#s12-4"><span>12.4</span>已發生理賠負債（LIC）</a></li><li><a href="#s12-5"><span>12.5</span>PAA 與 GMM 的差異整理</a></li><li><a href="#s12-6"><span>12.6</span>練習</a></li></ol></details></header>
+<p class="pdf-dl"><a href="pdf/第12章_保費分攤法PAA.pdf" download>下載本單元 PDF</a></p><div class="ch-intro"><p>一年期的醫療險、傷害險、團體險、車險、火險，如果也要跑完整的 <span class="gl" tabindex="0" role="button" data-g="最佳估計負債">BEL</span>、<span class="gl" tabindex="0" role="button" data-g="風險調整">RA</span>、<span class="gl" tabindex="0" role="button" data-g="合約服務邊際">CSM</span>，成本很高，結果卻和傳統的未滿期保費差不多。IFRS 17 允許這類合約用<strong>保費分攤法（premium allocation approach，PAA）</strong>簡化<span class="gl" tabindex="0" role="button" data-g="剩餘保障負債">剩餘保障負債</span>的衡量。但 PAA 只簡化 LRC，<strong><span class="gl" tabindex="0" role="button" data-g="已發生理賠負債">已發生理賠負債</span>（LIC）</strong>仍要估計，包括<span class="gl" tabindex="0" role="button" data-g="已發生未報">已發生未報</span>案（IBNR）的理賠。這一章先講 PAA 的適用與 LRC，再用<span class="gl" tabindex="0" role="button" data-g="鏈梯法">鏈梯法</span>在 Excel 裡估 LIC。</p></div><section class="sec" id="s12-1" data-label="12.1 適用條件"><h2><span class="num">12.1</span>適用條件</h2>
+<p>群組符合下列任一條件，可以選擇 PAA（第 53 段）：</p>
+<ol>
+<li>群組內每張合約的保障期間（含合約界限內的續保）都在<strong>一年以內</strong>；或</li>
+<li>公司合理預期 PAA 衡量的 LRC 與 GMM 的結果<strong>沒有重大差異</strong>。</li>
+</ol>
+<p>第 2 項在合約開始時若預期<span class="gl" tabindex="0" role="button" data-g="履約現金流量">履約現金流量</span>會有重大變動（例如有嵌入衍生工具、長尾且利率變動大），就不符合（第 54 段）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>合約</th>
+<th>能否用 PAA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一年期實支實付醫療險、傷害險、旅平險、團體保險</td>
+<td>可以（一年以內）</td>
+</tr>
+<tr>
+<td>汽車險、住宅火險（一年期）</td>
+<td>可以</td>
+</tr>
+<tr>
+<td>三年期工程險，保費一次收，風險平均分布</td>
+<td>需測試與 GMM 是否接近</td>
+</tr>
+<tr>
+<td>終身醫療險</td>
+<td>不行，用 GMM</td>
+</tr>
+</tbody>
+</table></div>
+<p class="plain">即：一年以內的合約可以直接用 PAA；超過一年要證明結果與 GMM 相近。</p></section><section class="sec" id="s12-2" data-label="12.2 PAA 下的 LRC"><h2><span class="num">12.2</span>PAA 下的 LRC</h2>
+<h3>計算方式</h3>
+<p>初始認列：</p>
+<p>\[\text{LRC}_0=\text{已收保費}-\text{已付取得成本}\]</p>
+<p>之後每期：</p>
+<p>\[\begin{aligned}\text{LRC}_{\text{期末}}=\ &amp;\text{LRC}_{\text{期初}}+\text{本期收到的保費}\\&amp;-\text{本期支付的取得成本}+\text{取得成本攤銷}\\&amp;-\text{本期認列的保險收入}\end{aligned}\]</p>
+<p><strong>保險收入</strong>依時間經過平均認列；若風險明顯不平均（例如颱風季），改依預期理賠的發生型態（B126）。</p>
+<h3>例子：一年期火險</h3>
+<p>10 月 1 日承保，保費 1,200 期初收，佣金 120 期初付。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>時點</th>
+<th>累計收入</th>
+<th>LRC（未扣取得成本）</th>
+<th>未攤銷取得成本</th>
+<th>淨 LRC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10/1</td>
+<td class="n">0</td>
+<td class="n">1,200</td>
+<td class="n">120</td>
+<td class="n">1,080</td>
+</tr>
+<tr>
+<td>12/31（3 個月）</td>
+<td class="n">300</td>
+<td class="n">900</td>
+<td class="n">90</td>
+<td class="n">810</td>
+</tr>
+<tr>
+<td>隔年 9/30</td>
+<td class="n">1,200</td>
+<td class="n">0</td>
+<td class="n">0</td>
+<td class="n">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>12 月 31 日的淨 LRC 810，和傳統「未滿期保費 900 減未攤銷佣金 90」一樣。PAA 本來就是為了讓短期合約延續原本的作法。</p>
+<h3>三個簡化選項</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>選項</th>
+<th>條件</th>
+<th>條文</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>取得成本<strong>當期費用化</strong>，不遞延</td>
+<td>每張合約保障期間一年以內</td>
+<td>第 59(a) 段</td>
+</tr>
+<tr>
+<td>LRC <strong>不折現</strong>、不調整融資成分</td>
+<td>提供服務與保費到期日相隔一年以內</td>
+<td>第 56 段</td>
+</tr>
+<tr>
+<td>LIC <strong>不折現</strong></td>
+<td>理賠預期在發生後一年內支付</td>
+<td>第 59(b) 段</td>
+</tr>
+</tbody>
+</table></div>
+<div class="xl-block" id="xl-ch12-paa"><div class="xl-head">Excel 練習　保費分攤法：一年期火險的 LRC、收入與虧損測試<small>（ch12-paa）</small></div><ol class="xl-steps"><li>B6～E6 輸入公式，選取 B6:E17 按「向下填滿」。</li><li>第 3 個月底（第 8 列）：LRC 900、淨 LRC 810，與傳統未滿期保費準備金扣掉未攤銷佣金相同。</li><li>B20～B22：重估剩餘保障的現金流 830 大於 810，虧損 20 當期認列。</li></ol><div class="xl" data-sheet="ch12-paa"></div></div>
+
+<p class="plain">即：PAA 的 LRC＝已收保費－已認列收入－未攤銷取得成本，收入依時間經過認列，結果與傳統未滿期保費一致。</p></section><section class="sec" id="s12-3" data-label="12.3 PAA 也要做虧損測試"><h2><span class="num">12.3</span>PAA 也要做虧損測試</h2>
+<p>PAA 沒有 CSM，但若事實與情況顯示群組可能虧損（例如費率不足、理賠率惡化），要比較：</p>
+<p>\[\begin{aligned}\text{損失}=\ &amp;\text{剩餘保障的履約現金流量（BEL＋RA）}\\&amp;-\text{PAA 下的 LRC 帳面金額}\end{aligned}\]</p>
+<p>例：12 月 31 日重估剩餘 9 個月的理賠與費用，含 RA 共 830，淨 LRC 只有 810，損失 20 當期認列，並建立<span class="gl" tabindex="0" role="button" data-g="損失成分">損失成分</span>（第 57～58 段）。</p>
+<div class="box tw">
+<div class="bh"><span class="tag">台灣實務</span><span class="bt">台灣：一年期健康險的費率與虧損</span></div>
+<p>實支實付醫療險的理賠受醫療費用上漲影響。若某年度群組的預期損失率加上費用超過 100%，就要在 PAA 下認列虧損。2026 年起的提存辦法第 25 條也規定，PAA 群組在剩餘保障期間出現虧損時，要增採一般模型計算，並就超過的部分提存未滿期保費準備金。</p>
+</div>
+<p class="plain">即：PAA 的虧損測試比較剩餘保障的 FCF 與 LRC 帳面金額，差額當期認列。</p></section><section class="sec" id="s12-4" data-label="12.4 已發生理賠負債（LIC）"><h2><span class="num">12.4</span>已發生理賠負債（LIC）</h2>
+<h3>LIC 包含什麼</h3>
+<p>\[\text{LIC}=\text{已發生理賠的 BEL}+\text{RA}\]</p>
+<p>已發生理賠包括：</p>
+<ul>
+<li><strong>已報未決（reported but not settled）</strong>：已經申請、還在審核或分期給付中</li>
+<li><strong>已發生未報（incurred but not reported，IBNR）</strong>：事故已經發生，保戶還沒申請。例如 12 月住院，隔年 2 月才申請理賠</li>
+</ul>
+<p>保險事故在年底前發生，就屬於過去服務，進 LIC，不屬於 LRC。</p>
+<h3>鏈梯法</h3>
+<p><strong>鏈梯法（chain ladder）</strong>假設每個事故年度的賠款，在各發展年的成長比例相同。把累計已付賠款排成三角形：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>事故年度</th>
+<th>第 1 年</th>
+<th>第 2 年</th>
+<th>第 3 年</th>
+<th>第 4 年</th>
+<th>第 5 年</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">2022</td>
+<td class="n">1,000</td>
+<td class="n">1,800</td>
+<td class="n">2,100</td>
+<td class="n">2,200</td>
+<td class="n">2,230</td>
+</tr>
+<tr>
+<td class="n">2023</td>
+<td class="n">1,100</td>
+<td class="n">2,000</td>
+<td class="n">2,350</td>
+<td class="n">2,460</td>
+<td></td>
+</tr>
+<tr>
+<td class="n">2024</td>
+<td class="n">1,200</td>
+<td class="n">2,150</td>
+<td class="n">2,500</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="n">2025</td>
+<td class="n">1,300</td>
+<td class="n">2,380</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td class="n">2026</td>
+<td class="n">1,400</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>發展因子</strong>用加權平均：</p>
+<p>\[f_1=\frac{1{,}800+2{,}000+2{,}150+2{,}380}{1{,}000+1{,}100+1{,}200+1{,}300}=\frac{8{,}330}{4{,}600}=1.81087\]</p>
+<p>同理 \(f_2=1.16807\)、\(f_3=1.04719\)、\(f_4=1.01364\)。<strong>累積因子（CDF）</strong>由右往左連乘：第 1 年到最終為 \(1.81087\times1.16807\times1.04719\times1.01364=2.24524\)。</p>
+<p>每個事故年度的最終賠款＝最新累計 × 對應的累積因子：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>事故年度</th>
+<th>已付</th>
+<th>累積因子</th>
+<th>最終</th>
+<th>未付</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="n">2022</td>
+<td class="n">2,230</td>
+<td class="n">1.00000</td>
+<td class="n">2,230.00</td>
+<td class="n">0</td>
+</tr>
+<tr>
+<td class="n">2023</td>
+<td class="n">2,460</td>
+<td class="n">1.01364</td>
+<td class="n">2,493.55</td>
+<td class="n">33.55</td>
+</tr>
+<tr>
+<td class="n">2024</td>
+<td class="n">2,500</td>
+<td class="n">1.06147</td>
+<td class="n">2,653.68</td>
+<td class="n">153.68</td>
+</tr>
+<tr>
+<td class="n">2025</td>
+<td class="n">2,380</td>
+<td class="n">1.23987</td>
+<td class="n">2,950.89</td>
+<td class="n">570.89</td>
+</tr>
+<tr>
+<td class="n">2026</td>
+<td class="n">1,400</td>
+<td class="n">2.24524</td>
+<td class="n">3,143.34</td>
+<td class="n">1,743.34</td>
+</tr>
+<tr>
+<td>合計</td>
+<td></td>
+<td></td>
+<td></td>
+<td class="n">2,501.45</td>
+</tr>
+</tbody>
+</table></div>
+<h3>折現與 RA</h3>
+<p>把未付賠款按日曆年拆開（下一條對角線的增量）：2027 年 1,686.74、2028 年 592.98、2029 年 179.45、2030 年 42.29。以 2% 在年底折現得 2,431.78，加上 6% 的 RA 145.91，LIC＝2,577.69。</p>
+<div class="xl-block" id="xl-ch12-cl"><div class="xl-head">Excel 練習　已發生理賠負債：鏈梯法估 IBNR，再折現加 RA<small>（ch12-cl）</small></div><ol class="xl-steps"><li>B8～E8 算發展因子（約 1.81087、1.16807、1.04719、1.01364），E9～B9 由右往左算累積因子。</li><li>填右下角的預測值：F3、E4:F4、D5:F5、C6:F6（各列只要打第一格再向右填滿）。</li><li>G、H、I 欄算已付、最終、未付；I7 未付合計約 2,501.47。</li><li>B12～B15 依日曆年加總對角線增量，D 欄折現，D19 得到含 RA 的 LIC。</li></ol><div class="xl" data-sheet="ch12-cl"></div></div>
+
+<div class="box derive">
+<div class="bh"><span class="tag">推導</span><span class="bt">Bornhuetter–Ferguson 法</span></div>
+<p>鏈梯法對最近的事故年度很敏感：2026 年只有一年資料，乘上 2.24524 的因子，第一年的隨機波動會被放大。<strong>Bornhuetter–Ferguson（BF）法</strong>改用「事前預期」估未報部分：</p>
+<p>\[\text{IBNR}^{\text{BF}}=\text{預期最終賠款}\times\Big(1-\frac{1}{\text{CDF}}\Big)\]</p>
+<p>例：2026 年滿期保費 4,000、預期損失率 78%，預期最終 3,120。尚未發展的比例 \(1-1/2.24524=55.46\%\)，BF 法未付 \(=3{,}120\times55.46\%=1{,}730.39\)，鏈梯法是 1,743.34。最近年度常用 BF，成熟年度用鏈梯法。</p>
+</div>
+<p class="plain">即：LIC 包含已報未決與 IBNR；鏈梯法以發展因子推估最終賠款，再按支付時點折現並加上 RA。</p></section><section class="sec" id="s12-5" data-label="12.5 PAA 與 GMM 的差異整理"><h2><span class="num">12.5</span>PAA 與 GMM 的差異整理</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>PAA</th>
+<th>GMM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LRC</td>
+<td>已收保費 − 已認列收入（類似未滿期保費）</td>
+<td>BEL＋RA＋CSM</td>
+</tr>
+<tr>
+<td>CSM</td>
+<td>沒有</td>
+<td>有</td>
+</tr>
+<tr>
+<td>保險收入</td>
+<td>依時間經過分配保費</td>
+<td>預期理賠＋RA 釋放＋CSM 釋放＋取得成本攤回</td>
+</tr>
+<tr>
+<td>取得成本</td>
+<td>可當期費用化（一年以內）</td>
+<td>必須納入並攤銷</td>
+</tr>
+<tr>
+<td>虧損測試</td>
+<td>有跡象時才做</td>
+<td>每期衡量自然反映</td>
+</tr>
+<tr>
+<td>LIC</td>
+<td>相同：BEL＋RA，一年內支付可不折現</td>
+<td>相同</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box interview">
+<div class="bh"><span class="tag">面試這樣講</span><span class="bt">面試這樣講：PAA 是什麼</span></div>
+<p>PAA 是短期合約的簡化法，只簡化剩餘保障負債：用已收保費減已認列收入，收入依時間經過認列，結果接近傳統的未滿期保費準備。它沒有 CSM，但有跡象顯示虧損時要做虧損測試。已發生理賠負債不能簡化，仍要估計含 IBNR 的最佳估計加 RA，例如用鏈梯法。</p>
+</div>
+<p class="plain">即：PAA 只簡化 LRC；LIC 在兩種方法下相同。</p></section><section class="sec" id="s12-6" data-label="12.6 練習"><h2><span class="num">12.6</span>練習</h2>
+<article class="q" id="q12-1">
+<div class="q-meta">
+<h4><a href="#q12-1">練習 12-1</a></h4><span class="q-title">PAA 的 LRC</span></div>
+<div class="q-text">
+<p>一年期傷害險 7 月 1 日承保，保費 2,400 分兩期：7/1 收 1,200、隔年 1/1 收 1,200。佣金 10% 期初付，選擇遞延。12 月 31 日的 LRC 是多少？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>已收保費 1,200，已認列收入 \(2{,}400\times6/12=1{,}200\)，LRC（未扣取得成本）\(=1{,}200-1{,}200=0\)。
+取得成本 240，已攤銷 120，未攤銷 120。淨 LRC \(=0-120=-120\)，是資產：期初先付的佣金還有一半沒攤銷，要靠隔年 1/1 收到的保費回收。</p>
+</div>
+</article>
+<article class="q" id="q12-2">
+<div class="q-meta">
+<h4><a href="#q12-2">練習 12-2</a></h4><span class="q-title">發展因子</span></div>
+<div class="q-text">
+<p>另一個三角形的第 2 年與第 1 年累計（四個事故年度）：(900, 1,500)、(950, 1,600)、(1,000, 1,700)、(1,050, 1,780)。求加權發展因子與簡單平均發展因子。</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>加權：\((1{,}500+1{,}600+1{,}700+1{,}780)/(900+950+1{,}000+1{,}050)=6{,}580/3{,}900=1.68718\)。
+簡單平均：\((1.66667+1.68421+1.70000+1.69524)/4=1.68653\)。加權平均讓量大的年度權重較高。</p>
+</div>
+</article>
+<article class="q" id="q12-3">
+<div class="q-meta">
+<h4><a href="#q12-3">練習 12-3</a></h4><span class="q-title">BF 法</span></div>
+<div class="q-text">
+<p>某事故年度 CDF＝1.5，預期最終賠款 600，目前已付 380。用鏈梯法與 BF 法估未付賠款。</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>鏈梯法：最終 \(380\times1.5=570\)，未付 190。
+BF：未付 \(=600\times(1-1/1.5)=200\)，最終 \(380+200=580\)。</p>
+</div>
+</article>
+<div class="box sum">
+<div class="bh"><span class="tag">本節總結</span></div>
+<ul>
+<li>PAA 適用一年以內，或與 GMM 結果相近的合約；只簡化 LRC。</li>
+<li>LRC＝已收保費 − 已認列收入 − 未攤銷取得成本；收入依時間經過（或風險型態）認列。</li>
+<li>一年以內可不折現、取得成本可費用化；有跡象時要做虧損測試。</li>
+<li>LIC＝已發生理賠（含 IBNR）的 BEL＋RA；鏈梯法以發展因子估最終賠款，最近年度常用 BF 法。</li>
+</ul>
+</div></section>
+<nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="ch11.html"><small>← 上一章</small>第 11 章　CSM 與一般衡量模型</a><a class="next" href="ch13.html"><small>下一章 →</small>第 13 章　變動收費法 VFA</a></nav></main>
+<footer class="site-foot"><span>IFRS 17 與 TW-ICS 精算實務｜課程筆記</span></footer>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/search.js?v=f3e3338a"></script>
+<script src="assets/glossary.js?v=9d6eaa44"></script>
+<script src="assets/site.js?v=484e1572"></script>
+</body></html>

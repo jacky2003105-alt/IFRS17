@@ -1,2 +1,4 @@
 .DS_Store
 __pycache__/
+製作程式/v2/_*.tgz
+_to_delete/

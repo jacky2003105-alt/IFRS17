@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 18 章 接軌實務與 2026 現況｜IFRS 17 與 TW-ICS 精算實務</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('notes:theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=ffd5af7f">
+<link rel="stylesheet" href="assets/ifrs.css?v=340f8653"><script>window.SHEETS={"ch18-csm": {"id": "ch18-csm", "title": "讀 CSM 調節表：2026 上半年（單位：億元，來源見本章）", "rows": 17, "cols": 3, "cells": {"A1": "項目", "B1": "國泰人壽", "C1": "全產業", "A2": "期初 CSM", "B2": 5154, "C2": 25013, "A3": "新契約 CSM", "B3": 543, "C3": 2293, "A4": "利息增生（IFIE）", "B4": 61, "C4": 264, "A5": "CSM 攤銷（釋放）", "B5": -176, "C5": -917, "A6": "估計變動", "B6": -88, "A7": "其他", "B7": 16, "A8": "期末 CSM（財報）", "B8": 5510, "C8": 26789, "A9": "新契約保費流入現值", "B9": 2509, "A11": "估計變動＋其他（全產業倒推）", "A12": "期末 CSM（由各項加總）", "A13": "半年釋放率（釋放 ÷ 釋放前 CSM）", "A14": "年化釋放率（約略 ×2）", "A15": "新契約 CSM 利潤率（NBCSM%）", "A16": "半年 CSM 成長率", "A17": "新契約 ÷ 攤銷（補得上嗎）"}, "targets": {"C11": "=C8-C2-C3-C4-C5", "B12": "=SUM(B2:B7)", "C12": "=C2+C3+C4+C5+C11", "B13": "=-B5/(B12-B5)", "C13": "=-C5/(C12-C5)", "B14": "=2*B13", "C14": "=2*C13", "B15": "=B3/B9", "B16": "=B12/B2-1", "C16": "=C12/C2-1", "B17": "=B3/-B5", "C17": "=C3/-C5"}, "fmt": {"B2:C9": "#,##0", "C11": "#,##0", "B12:C12": "#,##0", "B13:C16": "0.00%", "B17:C17": "0.00"}, "style": {"A1:C1": "head", "A11:A17": "bold"}, "widths": {"A": 330, "B": 130, "C": 130}, "hints": {"C11": "全產業只有期初、新契約、利息、攤銷與期末，其他項目合計用倒推。", "B12": "各項加總應等於財報期末數 5,510。", "B13": "釋放前 CSM＝期末 CSM 加回本期釋放。", "B15": "新契約 CSM ÷ 新契約保費流入現值：國泰 2026 上半年約 21.6%（財報揭露 21.63%，差異來自四捨五入）。", "B17": "大於 1 代表新業務帶進的 CSM 多於本期釋放，CSM 存量在成長。"}, "xlsx": "xlsx/ch18-csm.xlsx"}};</script><script defer src="assets/sheet.js?v=60230a3a"></script><script defer src="assets/ifrs.js?v=674d7edf"></script>
+</head><body data-page="ch18" data-mode="course" data-course="ifrs17" data-key="ifrs17">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="topbar"><a class="brand" href="index.html" aria-label="IFRS 17 與 TW-ICS 精算實務｜課程筆記首頁"><span>IFRS 17 與 TW-ICS 精算實務</span><span class="sub">｜課程筆記</span></a>
+<div class="pickers"><label for="unitSelect">選擇單元</label><select id="unitSelect" aria-label="選擇單元"><option value="index.html">首頁：課程介紹與使用說明</option><option value="exam.html">工具：測驗模式</option><option value="notes.html">工具：我的重點與筆記</option><option value="ch01.html">第 1 章　利率與現金流折現</option><option value="ch02.html">第 2 章　債券、殖利率曲線與利率風險</option><option value="ch03.html">第 3 章　存活模型與生命表</option><option value="ch04.html">第 4 章　壽險與年金的精算現值</option><option value="ch05.html">第 5 章　保費：等價原則、淨保費與總保費</option><option value="ch06.html">第 6 章　責任準備金</option><option value="ch07.html">第 7 章　精算假設與敏感度</option><option value="ch08.html">第 8 章　IFRS 17 架構</option><option value="ch09.html">第 9 章　履約現金流量與折現率</option><option value="ch10.html">第 10 章　風險調整</option><option value="ch11.html">第 11 章　CSM 與一般衡量模型</option><option value="ch12.html">第 12 章　保費分攤法 PAA</option><option value="ch13.html">第 13 章　變動收費法 VFA</option><option value="ch14.html">第 14 章　再保險、OCI 選擇權、財報表達與過渡</option><option value="ch15.html">第 15 章　各類保險商品的 IFRS 17 評價實作</option><option value="ch16.html">第 16 章　TW-ICS 資本適足制度</option><option value="ch17.html">第 17 章　資產負債管理與台灣壽險業的利率、匯率問題</option><option value="ch18.html" selected>第 18 章　接軌實務與 2026 現況</option><option value="ch19.html">第 19 章　題庫、面試與英文速查</option></select></div></header>
+<main class="wrap" id="main"><nav class="crumbs" aria-label="目前位置"><a href="index.html">首頁</a><span class="sep">›</span><span>課程筆記</span><span class="sep">›</span><span>第 18 章</span></nav><header class="ch-head"><p class=eyebrow>第 18 章</p><h1>接軌實務與 2026 現況</h1><p class="ch-meta"><span>7 節</span><span>1 個 Excel 練習</span><span>3 題練習</span><span>閱讀約 11 分鐘</span></p><details class="ch-toc"><summary>本章目錄（7 節）</summary><ol><li><a href="#s18-1"><span>18.1</span>接軌的目的</a></li><li><a href="#s18-2"><span>18.2</span>公司怎麼準備</a></li><li><a href="#s18-3"><span>18.3</span>哪些商品受影響</a></li><li><a href="#s18-4"><span>18.4</span>上路後的數字（2026 年 1～10 月）</a></li><li><a href="#s18-5"><span>18.5</span>怎麼讀一家壽險公司</a></li><li><a href="#s18-6"><span>18.6</span>還沒解決的問題</a></li><li><a href="#s18-7"><span>18.7</span>練習</a></li></ol></details></header>
+<p class="pdf-dl"><a href="pdf/第18章_接軌實務與2026現況.pdf" download>下載本單元 PDF</a></p><div class="ch-intro"><p>前面十七章是方法。這一章看 2026 年台灣實際發生了什麼：為什麼要接軌、公司做了哪些準備、哪些商品受影響、上路後的數字、怎麼讀一家壽險公司的財報，以及還沒解決的問題。本章的數字來自公開財報與報導，截至 2026 年上半年；引用時請說明期間。</p></div><section class="sec" id="s18-1" data-label="18.1 接軌的目的"><h2><span class="num">18.1</span>接軌的目的</h2>
+<h3>三個層次</h3>
+<ol>
+<li><strong>讓財報反映經濟實質</strong>：負債用現時價值、利潤隨服務認列（第 8、11 章）。</li>
+<li><strong>讓資本要求跟上</strong>：資產負債用新尺規，資本也要用新尺規，所以 <span class="gl" tabindex="0" role="button" data-g="TW-ICS">TW-ICS</span> 同一天上路（<a href="ch16.html">第 16 章</a>）。</li>
+<li><strong>國際可比與金融穩定</strong>：保險局的說法是協助業者穩步接軌國際制度，提升永續經營韌性、強化保戶權益保障、促進金融穩定發展。</li>
+</ol>
+<h3>為什麼台灣晚國際三年</h3>
+<p>IFRS 17 國際生效日是 2023 年，台灣是 2026 年。核心原因是台灣有大量 1990 年代賣出、預定利率 6%～8% 的保單，負債改用現時利率衡量後<span class="gl" tabindex="0" role="button" data-g="現值">現值</span>大幅上升，需要時間設計在地化與過渡措施、讓業者補充資本。</p>
+<p class="plain">即：接軌是為了讓財報與資本都反映現時價值；台灣晚三年，是因為高保證利率保單的存量需要過渡安排。</p></section><section class="sec" id="s18-2" data-label="18.2 公司怎麼準備"><h2><span class="num">18.2</span>公司怎麼準備</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>面向</th>
+<th>主要工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>精算與系統</strong></td>
+<td>現金流預測模型（逐月、多情境）；群組層級的 <span class="gl" tabindex="0" role="button" data-g="合約服務邊際">CSM</span> 追蹤（<span class="gl" tabindex="0" role="button" data-g="鎖定利率">鎖定利率</span>、<span class="gl" tabindex="0" role="button" data-g="保障單位">保障單位</span>、損失成分）；RA 方法與信賴水準；假設治理</td>
+</tr>
+<tr>
+<td><strong>會計政策</strong></td>
+<td>合約組合與分群；保障單位定義；<span class="gl" tabindex="0" role="button" data-g="其他綜合損益">OCI</span> 選擇權；IFRS 9 資產分類與重新指定；過渡方法</td>
+</tr>
+<tr>
+<td><strong>資本</strong></td>
+<td>申請 TW-ICS 過渡措施；增資、發行次順位債；調整資產配置降低風險資本</td>
+</tr>
+<tr>
+<td><strong>商品</strong></td>
+<td>停售或改版虧損性、資本耗用高的商品；轉向 CSM 貢獻高的保障型商品</td>
+</tr>
+</tbody>
+</table></div>
+<p>依報導，台灣人壽接軌對淨值的影響約 13 億元、資產重分類的影響約 122 億元，淨值從 1,774 億元降到 1,639 億元，淨值比從 8.1% 降到 7.5%。資產端的選擇對淨值的影響比 IFRS 17 本身還大。</p>
+<p class="plain">即：接軌是精算、會計、資本、商品四條線一起動的工程。</p></section><section class="sec" id="s18-3" data-label="18.3 哪些商品受影響"><h2><span class="num">18.3</span>哪些商品受影響</h2>
+<p>三個機制：</p>
+<ol>
+<li><strong><span class="gl" tabindex="0" role="button" data-g="投資組成部分">投資組成部分</span>高、保障低</strong> → 保險收入接近零、CSM 薄（<a href="ch15.html">第 15 章</a> <a href="ch15.html#s15-4">15.4 節</a>）：躉繳與短年期儲蓄險。</li>
+<li><strong>高保證利率、長年期</strong> → 現時利率下負債大、ICS 利率風險資本重（<a href="ch16.html">第 16 章</a>）：傳統高預定利率終身壽險、長年期保證商品。</li>
+<li><strong><span class="gl" tabindex="0" role="button" data-g="虧損性合約">虧損性合約</span></strong> → 第一天認列損失（<a href="ch11.html">第 11 章</a>）：賣一張虧一次，商業上難以持續。</li>
+</ol>
+<p>受益的商品：定期壽險、健康醫療險、意外險（純保障、CSM 厚）；投資型保單（投資風險由保戶承擔，利率風險資本低）。依報導，國泰人壽 2026 年上半年新契約 CSM 539 億元，其中健康及意外險占 59%。</p>
+<div class="box warn">
+<div class="bh"><span class="tag">易錯提醒</span><span class="bt">準則沒有禁止任何商品</span></div>
+<p>IFRS 17 只改變衡量方式，讓每類商品的利潤、風險與資本成本變透明，公司因此調整商品策略。報導也指出 2026 年上半年台股熱絡，投資型、分紅與躉繳商品反而熱賣，壓低多數業者的 CSM 利潤率，下半年才轉回保障型：市場需求和制度誘因不一定同步。</p>
+</div>
+<p class="plain">即：儲蓄型與高保證商品在新制下利潤薄、資本重；保障型與投資型相對有利。</p></section><section class="sec" id="s18-4" data-label="18.4 上路後的數字（2026 年 1～10 月）"><h2><span class="num">18.4</span>上路後的數字（2026 年 1～10 月）</h2>
+<h3>整體獲利</h3>
+<p>依報導，2026 年上半年 20 家壽險公司全數獲利，合計稅後純益 2,492.3 億元（去年同期 177.7 億元）。損益結構：保險服務結果 1,082 億元、保險財務結果 2,121 億元，其他營業結果損失 429 億元。6 月底合計淨值 4 兆 1,865.9 億元。</p>
+<h3>前三季與前十月</h3>
+<p>依金管會統計，2026 年前三季保險業稅前淨利 3,977 億元，其中壽險 3,523 億元、產險 454 億元，都是同期新高；去年同期是 IFRS 4 的數字，年增率不能直接比較。壽險前三季保險服務結果 1,580 億元、財務結果 2,676 億元，其他營業結果為損失。依經濟日報統計，20 家壽險前三季稅後純益合計 3,115.3 億元，全數獲利。</p>
+<p>10 月壽險單月稅前虧損 112 億元，前十月累計 3,411 億元，其中保險服務結果 1,763 億元、財務結果 2,483 億元；前十月匯兌淨損 2,508 億元，由外價金吸收（<a href="ch17.html">第 17 章</a>）。10 月底壽險淨值 4 兆 4,551 億元。</p>
+<p>新契約保費前九月 1 兆 1,723.5 億元，年增 58.6%；其中投資型 6,763.8 億元，年增 128.7%，延續上半年投資型熱賣的趨勢。</p>
+<h3>接軌日的 CSM 存量</h3>
+<p>依各公司財報的重編資訊整理，接軌日（2026/1/1）全產業保險合約負債約 29.75 兆元：<span class="gl" tabindex="0" role="button" data-g="最佳估計負債">BEL</span> 約 26.92 兆、<span class="gl" tabindex="0" role="button" data-g="風險調整">RA</span> 約 3,450 億、CSM 約 2 兆 4,782 億。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>公司</th>
+<th>CSM（億元）</th>
+<th>CSM＋RA 占負債</th>
+<th>公司</th>
+<th>CSM（億元）</th>
+<th>CSM＋RA 占負債</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>國泰人壽</td>
+<td class="n">5,129</td>
+<td class="n">7.2%</td>
+<td>全球人壽</td>
+<td class="n">705</td>
+<td class="n">8.8%</td>
+</tr>
+<tr>
+<td>富邦人壽</td>
+<td class="n">4,154</td>
+<td class="n">8.9%</td>
+<td>遠雄人壽</td>
+<td class="n">527</td>
+<td class="n">8.1%</td>
+</tr>
+<tr>
+<td>南山人壽</td>
+<td class="n">3,748</td>
+<td class="n">8.2%</td>
+<td>安聯人壽</td>
+<td class="n">707</td>
+<td class="n">16.4%</td>
+</tr>
+<tr>
+<td>新光人壽</td>
+<td class="n">2,607</td>
+<td class="n">7.7%</td>
+<td>保誠人壽</td>
+<td class="n">523</td>
+<td class="n">13.6%</td>
+</tr>
+<tr>
+<td>凱基人壽</td>
+<td class="n">2,350</td>
+<td class="n">11.7%</td>
+<td>友邦人壽</td>
+<td class="n">204</td>
+<td class="n">30.7%</td>
+</tr>
+<tr>
+<td>台灣人壽</td>
+<td class="n">1,645</td>
+<td class="n">8.8%</td>
+<td>安達國際人壽</td>
+<td class="n">545</td>
+<td class="n">31.4%</td>
+</tr>
+<tr>
+<td>三商美邦人壽</td>
+<td class="n">610</td>
+<td class="n">5.0%</td>
+<td>中華郵政壽險</td>
+<td class="n">383</td>
+<td class="n">4.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>規模大不等於含金量高：以保障型為主的公司比率高，以儲蓄型為主的公司比率低。</p>
+<h3>上半年的滾存</h3>
+<p>全產業 CSM 從期初約 2 兆 5,013 億元滾到 6 月底約 2 兆 6,789 億元（期初數取自半年報的 CSM 調節表，和上段接軌日重編資訊的 2 兆 4,782 億元口徑不同）：新契約 ＋2,293 億、利息增生 ＋264 億、攤銷 −917 億，其餘為估計變動等。國泰人壽：期初 5,154 億 ＋新契約 543 億 ＋利息 61 億 −攤銷 176 億 −估計變動 88 億 ＋其他 16 億＝期末 5,510 億。</p>
+<div class="xl-block" id="xl-ch18-csm"><div class="xl-head">Excel 練習　讀 CSM 調節表：2026 上半年（單位：億元，來源見本章）<small>（ch18-csm）</small></div><ol class="xl-steps"><li>C11 倒推全產業的「估計變動＋其他」（約 136）；B12、C12 驗算期末 CSM。</li><li>B13:C14 算釋放率：國泰半年約 3.1%、年化約 6.2%。</li><li>B15～C17 算新契約利潤率、成長率、新契約與攤銷的倍數。</li></ol><div class="xl" data-sheet="ch18-csm"></div></div>
+
+<p>讀法：</p>
+<ul>
+<li>國泰半年釋放約 3.1%（年化約 6.2%），新契約 CSM 是攤銷的 3 倍以上，CSM 存量持續成長。</li>
+<li>新契約 CSM 利潤率約 21.6%。依 PwC 的整理，2025 年上半年為 22.07%，下降 0.44 個百分點：保費成長比利潤快，要追問是商品組合還是假設造成的。</li>
+<li>國泰揭露的 CSM 預期攤銷時程：約七成在五年以後才認列。<strong>CSM 是長期的獲利底氣，不是短期的獲利來源。</strong></li>
+</ul>
+<p class="plain">即：接軌日全產業 CSM 約 2.5 兆；上半年新契約補得上攤銷，存量成長；不同公司的含金量差距很大。</p></section><section class="sec" id="s18-5" data-label="18.5 怎麼讀一家壽險公司"><h2><span class="num">18.5</span>怎麼讀一家壽險公司</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>層次</th>
+<th>指標</th>
+<th>回答什麼</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>清償能力</td>
+<td>TW-ICS <span class="gl" tabindex="0" role="button" data-g="資本適足率">資本適足率</span>、<span class="gl" tabindex="0" role="button" data-g="淨值比率">淨值比率</span></td>
+<td>極端情境下撐不撐得住</td>
+</tr>
+<tr>
+<td>利潤存量</td>
+<td>CSM 餘額、CSM＋RA 占負債比率</td>
+<td>老本有多厚</td>
+</tr>
+<tr>
+<td>利潤變動</td>
+<td>CSM 調節表（新契約、利息、攤銷、估計變動）</td>
+<td>為什麼增減，假設是否穩健</td>
+</tr>
+<tr>
+<td>成長動能</td>
+<td>新契約 CSM、利潤率、商品別貢獻</td>
+<td>新業務的品質</td>
+</tr>
+<tr>
+<td>獲利結構</td>
+<td>保險服務結果 vs. 淨財務結果</td>
+<td>本業還是投資</td>
+</tr>
+<tr>
+<td><span class="gl" tabindex="0" role="button" data-g="資產負債管理">ALM</span></td>
+<td><span class="gl" tabindex="0" role="button" data-g="存續期間">存續期間</span>缺口、幣別錯配、利率壓力結果</td>
+<td>市場風險的曝險</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box interview">
+<div class="bh"><span class="tag">面試這樣講</span><span class="bt">面試這樣講：分析一家壽險公司的 IFRS 17 財報</span></div>
+<p>我會分三個方向：存量看 CSM 餘額與它占負債的比率；變動看 CSM 調節表，特別是估計變動的方向，判斷假設是否穩健；動能看新契約 CSM 與利潤率，以及新契約是否補得上攤銷。再看保險服務結果和財務結果的比重，最後搭配 TW-ICS 資本適足率。ICS 看極端情境撐不撐得住，CSM 看正常情境下未來賺不賺得到，兩個一起看才完整。</p>
+</div>
+<p class="plain">即：清償能力、利潤存量、利潤變動、成長動能、獲利結構、ALM，六個層次一起看。</p></section><section class="sec" id="s18-6" data-label="18.6 還沒解決的問題"><h2><span class="num">18.6</span>還沒解決的問題</h2>
+<ol>
+<li><strong>首年獲利主要來自投資</strong>：保險財務結果 2,121 億元遠大於保險服務結果 1,082 億元，受惠於股市走強與資本利得實現。</li>
+<li><strong>過渡措施是先借用資本</strong>：新興風險與 NDSR 的資本 15 年內逐年提高，未來要逐年補上。</li>
+<li><strong>體質較弱的公司仍有壓力</strong>：依報導，2025 年上半年三商美邦人壽 RBC 為 154.27%、淨值比 2.31%，是唯一未達舊制標準的公司，已提出資本強化計畫。</li>
+<li><strong>可比性</strong>：<span class="gl" tabindex="0" role="button" data-g="解約率">解約率</span>、費用率、保障單位、VFA 財務風險處理、過渡方法都會影響 CSM。估計偏差攤在很多年裡，單期很難看出。韓國 2023 年導入 IFRS 17 後出現各公司假設差異造成 CSM 差異過大的問題，監理機關陸續發布較具體的假設指引。台灣在折現率與 RA 上已有共同規範，但解約、費用與保障單位仍有公司差異。</li>
+<li><strong>P/L 與 OCI 要合併看</strong>：利率與資產分類的影響分散在兩條線，只看淨利會誤判。</li>
+<li><strong>經濟上的 ALM 問題仍在</strong>：存續期間缺口、幣別錯配（<a href="ch17.html">第 17 章</a>）。</li>
+</ol>
+<p class="plain">即：首年表面順利，但獲利結構、過渡期資本、可比性與 ALM 都還要觀察。</p></section><section class="sec" id="s18-7" data-label="18.7 練習"><h2><span class="num">18.7</span>練習</h2>
+<article class="q" id="q18-1">
+<div class="q-meta">
+<h4><a href="#q18-1">練習 18-1</a></h4><span class="q-title">釋放率</span></div>
+<div class="q-text">
+<p>某公司期初 CSM 2,000 億，半年新契約 180 億、利息 25 億、估計變動 −20 億，期末 2,115 億。求半年攤銷、半年釋放率與新契約 ÷ 攤銷。</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>攤銷 \(=2{,}000+180+25-20-2{,}115=70\) 億。釋放前 CSM \(=2{,}115+70=2{,}185\)，半年釋放率 \(70/2{,}185=3.20\%\)。新契約 ÷ 攤銷 \(=180/70=2.57\)，存量在成長。</p>
+</div>
+</article>
+<article class="q" id="q18-2">
+<div class="q-meta">
+<h4><a href="#q18-2">練習 18-2</a></h4><span class="q-title">含金量</span></div>
+<div class="q-text">
+<p>A 公司 CSM 4,000 億、保險合約負債 50,000 億；B 公司 CSM 600 億、負債 2,500 億（RA 忽略）。哪一家的含金量較高？可能的原因？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>A：8%；B：24%。B 每一元負債對應的未賺利潤是 A 的 3 倍，通常代表商品以保障型為主；A 的負債以儲蓄型、高保證利率的既有保單為主。</p>
+</div>
+</article>
+<article class="q" id="q18-3">
+<div class="q-meta">
+<h4><a href="#q18-3">練習 18-3</a></h4><span class="q-title">判斷題</span></div>
+<div class="q-text">
+<p>「2026 年壽險業全數獲利、淨值創新高，所以 IFRS 17 與 TW-ICS 接軌已經成功，風險解除了。」你同意嗎？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>不完全同意。首年確實沒有系統性問題，但獲利主力是投資（前十月財務結果 2,483 億 vs. 服務結果 1,763 億），股市好時看不出體質差異；10 月單月就出現稅前虧損 112 億元，前十月匯兌淨損 2,508 億元靠外價金吸收；TW-ICS 過渡措施讓目前的資本要求打了折，未來 15 年要逐年補；存續期間缺口與幣別錯配仍在。比較好的結論是「平穩起步，考驗在市場回檔與過渡期結束時」。</p>
+</div>
+</article>
+<div class="box sum">
+<div class="bh"><span class="tag">本節總結</span></div>
+<ul>
+<li>接軌讓財報與資本都反映現時價值；台灣晚三年是因為高保證利率保單的存量。</li>
+<li>公司在精算系統、會計政策、資本、商品四條線同時準備；資產重分類對淨值的影響可能大於 IFRS 17 本身。</li>
+<li>儲蓄型與高保證商品利潤薄、資本重；保障型與投資型相對有利。</li>
+<li>2026 上半年：20 家全數獲利 2,492.3 億，服務結果 1,082 億、財務結果 2,121 億；前十月壽險稅前 3,411 億，服務結果 1,763 億、財務結果 2,483 億；接軌日全產業 CSM 約 2.5 兆。</li>
+<li>讀財報看存量、變動、動能、獲利結構、清償能力與 ALM；可比性仍受假設與過渡方法影響。</li>
+</ul>
+</div></section>
+<nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="ch17.html"><small>← 上一章</small>第 17 章　資產負債管理與台灣壽險業的利率、匯率問題</a><a class="next" href="ch19.html"><small>下一章 →</small>第 19 章　題庫、面試與英文速查</a></nav></main>
+<footer class="site-foot"><span>IFRS 17 與 TW-ICS 精算實務｜課程筆記</span></footer>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/search.js?v=f3e3338a"></script>
+<script src="assets/glossary.js?v=9d6eaa44"></script>
+<script src="assets/site.js?v=484e1572"></script>
+</body></html>

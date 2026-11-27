@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 7 章 精算假設與敏感度｜IFRS 17 與 TW-ICS 精算實務</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('notes:theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=ffd5af7f">
+<link rel="stylesheet" href="assets/ifrs.css?v=340f8653"><script>window.SHEETS={"ch07-bel": {"id": "ch07-bel", "title": "一張保單的最佳估計負債：死亡、解約、費用、折現，一次放進來", "rows": 29, "cols": 13, "cells": {"A1": "折現率 r", "B1": 0.025, "A2": "死亡率倍數（A/E）", "B2": 0.85, "A3": "解約率倍數", "B3": 1, "A4": "保額 S", "B4": 1000000, "C1": "營業保費 G", "D1": 45793.26, "C2": "稅費率", "D2": 0.03, "C3": "每張費用", "D3": 1000, "C4": "費用通膨", "D4": 0.02, "A5": "年度 t", "B5": "q（表定）", "C5": "解約率 w", "D5": "佣金率", "E5": "年末解約金", "F5": "年初有效 lₜ", "G5": "vᵗ", "H5": "保費淨收入", "I5": "費用", "J5": "死亡給付", "K5": "解約給付", "L5": "滿期金", "M5": "淨流出現值", "A6": 0, "A7": 1, "A8": 2, "A9": 3, "A10": 4, "A11": 5, "A12": 6, "A13": 7, "A14": 8, "A15": 9, "A16": 10, "A17": 11, "A18": 12, "A19": 13, "A20": 14, "A21": 15, "A22": 16, "A23": 17, "A24": 18, "A25": 19, "B6": 0.00052722, "B7": 0.00056531, "B8": 0.00060813, "B9": 0.00065625, "B10": 0.00071033, "B11": 0.00077112, "B12": 0.00083944, "B13": 0.00091622, "B14": 0.00100252, "B15": 0.00109952, "B16": 0.00120853, "B17": 0.00133104, "B18": 0.00146873, "B19": 0.00162346, "B20": 0.00179736, "B21": 0.00199278, "B22": 0.00221239, "B23": 0.00245917, "B24": 0.00273648, "B25": 0.00304808, "C6": 0.06, "C7": 0.05, "C8": 0.04, "C9": 0.03, "C10": 0.03, "C11": 0.02, "C12": 0.02, "C13": 0.02, "C14": 0.02, "C15": 0.02, "C16": 0.02, "C17": 0.02, "C18": 0.02, "C19": 0.02, "C20": 0.02, "C21": 0.02, "C22": 0.02, "C23": 0.02, "C24": 0.02, "C25": 0.0, "D6": 0.4, "D7": 0.03, "D8": 0.03, "D9": 0.03, "D10": 0.03, "D11": 0.03, "D12": 0.03, "D13": 0.03, "D14": 0.03, "D15": 0.03, "D16": 0.03, "D17": 0.03, "D18": 0.03, "D19": 0.03, "D20": 0.03, "D21": 0.03, "D22": 0.03, "D23": 0.03, "D24": 0.03, "D25": 0.03, "E6": 0, "E7": 43763, "E8": 88386, "E9": 133889, "E10": 180288, "E11": 227601, "E12": 275848, "E13": 325050, "E14": 375227, "E15": 426404, "E16": 478605, "E17": 531857, "E18": 586190, "E19": 641635, "E20": 698228, "E21": 756010, "E22": 815024, "E23": 875321, "E24": 936958, "E25": 1000000, "F6": 1, "A27": "最佳估計負債 BEL（流出−流入）", "A28": "其中：流入現值", "A29": "其中：流出現值"}, "targets": {"F7": "=F6*(1-B6*$B$2)*(1-C6*$B$3)", "G6": "=(1+$B$1)^-A6", "H6": "=F6*$D$1*(1-D6-$D$2)", "I6": "=F6*($D$3*(1+$D$4)^A6+IF(A6=0,3000,0))", "J6": "=F6*B6*$B$2*$B$4", "K6": "=F6*(1-B6*$B$2)*C6*$B$3*E6", "L6": "=IF(A6=19,F6*(1-B6*$B$2)*(1-C6*$B$3)*$B$4,0)", "M6": "=G6*(I6-H6)+G6/(1+$B$1)*(J6+K6+L6)", "D27": "=SUM(M6:M25)", "D28": "=SUMPRODUCT(G6:G25,H6:H25)", "D29": "=D27+D28", "F8": "=F7*(1-B7*$B$2)*(1-C7*$B$3)", "F9": "=F8*(1-B8*$B$2)*(1-C8*$B$3)", "F10": "=F9*(1-B9*$B$2)*(1-C9*$B$3)", "F11": "=F10*(1-B10*$B$2)*(1-C10*$B$3)", "F12": "=F11*(1-B11*$B$2)*(1-C11*$B$3)", "F13": "=F12*(1-B12*$B$2)*(1-C12*$B$3)", "F14": "=F13*(1-B13*$B$2)*(1-C13*$B$3)", "F15": "=F14*(1-B14*$B$2)*(1-C14*$B$3)", "F16": "=F15*(1-B15*$B$2)*(1-C15*$B$3)", "F17": "=F16*(1-B16*$B$2)*(1-C16*$B$3)", "F18": "=F17*(1-B17*$B$2)*(1-C17*$B$3)", "F19": "=F18*(1-B18*$B$2)*(1-C18*$B$3)", "F20": "=F19*(1-B19*$B$2)*(1-C19*$B$3)", "F21": "=F20*(1-B20*$B$2)*(1-C20*$B$3)", "F22": "=F21*(1-B21*$B$2)*(1-C21*$B$3)", "F23": "=F22*(1-B22*$B$2)*(1-C22*$B$3)", "F24": "=F23*(1-B23*$B$2)*(1-C23*$B$3)", "F25": "=F24*(1-B24*$B$2)*(1-C24*$B$3)", "G7": "=(1+$B$1)^-A7", "G8": "=(1+$B$1)^-A8", "G9": "=(1+$B$1)^-A9", "G10": "=(1+$B$1)^-A10", "G11": "=(1+$B$1)^-A11", "G12": "=(1+$B$1)^-A12", "G13": "=(1+$B$1)^-A13", "G14": "=(1+$B$1)^-A14", "G15": "=(1+$B$1)^-A15", "G16": "=(1+$B$1)^-A16", "G17": "=(1+$B$1)^-A17", "G18": "=(1+$B$1)^-A18", "G19": "=(1+$B$1)^-A19", "G20": "=(1+$B$1)^-A20", "G21": "=(1+$B$1)^-A21", "G22": "=(1+$B$1)^-A22", "G23": "=(1+$B$1)^-A23", "G24": "=(1+$B$1)^-A24", "G25": "=(1+$B$1)^-A25", "H7": "=F7*$D$1*(1-D7-$D$2)", "H8": "=F8*$D$1*(1-D8-$D$2)", "H9": "=F9*$D$1*(1-D9-$D$2)", "H10": "=F10*$D$1*(1-D10-$D$2)", "H11": "=F11*$D$1*(1-D11-$D$2)", "H12": "=F12*$D$1*(1-D12-$D$2)", "H13": "=F13*$D$1*(1-D13-$D$2)", "H14": "=F14*$D$1*(1-D14-$D$2)", "H15": "=F15*$D$1*(1-D15-$D$2)", "H16": "=F16*$D$1*(1-D16-$D$2)", "H17": "=F17*$D$1*(1-D17-$D$2)", "H18": "=F18*$D$1*(1-D18-$D$2)", "H19": "=F19*$D$1*(1-D19-$D$2)", "H20": "=F20*$D$1*(1-D20-$D$2)", "H21": "=F21*$D$1*(1-D21-$D$2)", "H22": "=F22*$D$1*(1-D22-$D$2)", "H23": "=F23*$D$1*(1-D23-$D$2)", "H24": "=F24*$D$1*(1-D24-$D$2)", "H25": "=F25*$D$1*(1-D25-$D$2)", "I7": "=F7*($D$3*(1+$D$4)^A7+IF(A7=0,3000,0))", "I8": "=F8*($D$3*(1+$D$4)^A8+IF(A8=0,3000,0))", "I9": "=F9*($D$3*(1+$D$4)^A9+IF(A9=0,3000,0))", "I10": "=F10*($D$3*(1+$D$4)^A10+IF(A10=0,3000,0))", "I11": "=F11*($D$3*(1+$D$4)^A11+IF(A11=0,3000,0))", "I12": "=F12*($D$3*(1+$D$4)^A12+IF(A12=0,3000,0))", "I13": "=F13*($D$3*(1+$D$4)^A13+IF(A13=0,3000,0))", "I14": "=F14*($D$3*(1+$D$4)^A14+IF(A14=0,3000,0))", "I15": "=F15*($D$3*(1+$D$4)^A15+IF(A15=0,3000,0))", "I16": "=F16*($D$3*(1+$D$4)^A16+IF(A16=0,3000,0))", "I17": "=F17*($D$3*(1+$D$4)^A17+IF(A17=0,3000,0))", "I18": "=F18*($D$3*(1+$D$4)^A18+IF(A18=0,3000,0))", "I19": "=F19*($D$3*(1+$D$4)^A19+IF(A19=0,3000,0))", "I20": "=F20*($D$3*(1+$D$4)^A20+IF(A20=0,3000,0))", "I21": "=F21*($D$3*(1+$D$4)^A21+IF(A21=0,3000,0))", "I22": "=F22*($D$3*(1+$D$4)^A22+IF(A22=0,3000,0))", "I23": "=F23*($D$3*(1+$D$4)^A23+IF(A23=0,3000,0))", "I24": "=F24*($D$3*(1+$D$4)^A24+IF(A24=0,3000,0))", "I25": "=F25*($D$3*(1+$D$4)^A25+IF(A25=0,3000,0))", "J7": "=F7*B7*$B$2*$B$4", "J8": "=F8*B8*$B$2*$B$4", "J9": "=F9*B9*$B$2*$B$4", "J10": "=F10*B10*$B$2*$B$4", "J11": "=F11*B11*$B$2*$B$4", "J12": "=F12*B12*$B$2*$B$4", "J13": "=F13*B13*$B$2*$B$4", "J14": "=F14*B14*$B$2*$B$4", "J15": "=F15*B15*$B$2*$B$4", "J16": "=F16*B16*$B$2*$B$4", "J17": "=F17*B17*$B$2*$B$4", "J18": "=F18*B18*$B$2*$B$4", "J19": "=F19*B19*$B$2*$B$4", "J20": "=F20*B20*$B$2*$B$4", "J21": "=F21*B21*$B$2*$B$4", "J22": "=F22*B22*$B$2*$B$4", "J23": "=F23*B23*$B$2*$B$4", "J24": "=F24*B24*$B$2*$B$4", "J25": "=F25*B25*$B$2*$B$4", "K7": "=F7*(1-B7*$B$2)*C7*$B$3*E7", "K8": "=F8*(1-B8*$B$2)*C8*$B$3*E8", "K9": "=F9*(1-B9*$B$2)*C9*$B$3*E9", "K10": "=F10*(1-B10*$B$2)*C10*$B$3*E10", "K11": "=F11*(1-B11*$B$2)*C11*$B$3*E11", "K12": "=F12*(1-B12*$B$2)*C12*$B$3*E12", "K13": "=F13*(1-B13*$B$2)*C13*$B$3*E13", "K14": "=F14*(1-B14*$B$2)*C14*$B$3*E14", "K15": "=F15*(1-B15*$B$2)*C15*$B$3*E15", "K16": "=F16*(1-B16*$B$2)*C16*$B$3*E16", "K17": "=F17*(1-B17*$B$2)*C17*$B$3*E17", "K18": "=F18*(1-B18*$B$2)*C18*$B$3*E18", "K19": "=F19*(1-B19*$B$2)*C19*$B$3*E19", "K20": "=F20*(1-B20*$B$2)*C20*$B$3*E20", "K21": "=F21*(1-B21*$B$2)*C21*$B$3*E21", "K22": "=F22*(1-B22*$B$2)*C22*$B$3*E22", "K23": "=F23*(1-B23*$B$2)*C23*$B$3*E23", "K24": "=F24*(1-B24*$B$2)*C24*$B$3*E24", "K25": "=F25*(1-B25*$B$2)*C25*$B$3*E25", "L7": "=IF(A7=19,F7*(1-B7*$B$2)*(1-C7*$B$3)*$B$4,0)", "L8": "=IF(A8=19,F8*(1-B8*$B$2)*(1-C8*$B$3)*$B$4,0)", "L9": "=IF(A9=19,F9*(1-B9*$B$2)*(1-C9*$B$3)*$B$4,0)", "L10": "=IF(A10=19,F10*(1-B10*$B$2)*(1-C10*$B$3)*$B$4,0)", "L11": "=IF(A11=19,F11*(1-B11*$B$2)*(1-C11*$B$3)*$B$4,0)", "L12": "=IF(A12=19,F12*(1-B12*$B$2)*(1-C12*$B$3)*$B$4,0)", "L13": "=IF(A13=19,F13*(1-B13*$B$2)*(1-C13*$B$3)*$B$4,0)", "L14": "=IF(A14=19,F14*(1-B14*$B$2)*(1-C14*$B$3)*$B$4,0)", "L15": "=IF(A15=19,F15*(1-B15*$B$2)*(1-C15*$B$3)*$B$4,0)", "L16": "=IF(A16=19,F16*(1-B16*$B$2)*(1-C16*$B$3)*$B$4,0)", "L17": "=IF(A17=19,F17*(1-B17*$B$2)*(1-C17*$B$3)*$B$4,0)", "L18": "=IF(A18=19,F18*(1-B18*$B$2)*(1-C18*$B$3)*$B$4,0)", "L19": "=IF(A19=19,F19*(1-B19*$B$2)*(1-C19*$B$3)*$B$4,0)", "L20": "=IF(A20=19,F20*(1-B20*$B$2)*(1-C20*$B$3)*$B$4,0)", "L21": "=IF(A21=19,F21*(1-B21*$B$2)*(1-C21*$B$3)*$B$4,0)", "L22": "=IF(A22=19,F22*(1-B22*$B$2)*(1-C22*$B$3)*$B$4,0)", "L23": "=IF(A23=19,F23*(1-B23*$B$2)*(1-C23*$B$3)*$B$4,0)", "L24": "=IF(A24=19,F24*(1-B24*$B$2)*(1-C24*$B$3)*$B$4,0)", "L25": "=IF(A25=19,F25*(1-B25*$B$2)*(1-C25*$B$3)*$B$4,0)", "M7": "=G7*(I7-H7)+G7/(1+$B$1)*(J7+K7+L7)", "M8": "=G8*(I8-H8)+G8/(1+$B$1)*(J8+K8+L8)", "M9": "=G9*(I9-H9)+G9/(1+$B$1)*(J9+K9+L9)", "M10": "=G10*(I10-H10)+G10/(1+$B$1)*(J10+K10+L10)", "M11": "=G11*(I11-H11)+G11/(1+$B$1)*(J11+K11+L11)", "M12": "=G12*(I12-H12)+G12/(1+$B$1)*(J12+K12+L12)", "M13": "=G13*(I13-H13)+G13/(1+$B$1)*(J13+K13+L13)", "M14": "=G14*(I14-H14)+G14/(1+$B$1)*(J14+K14+L14)", "M15": "=G15*(I15-H15)+G15/(1+$B$1)*(J15+K15+L15)", "M16": "=G16*(I16-H16)+G16/(1+$B$1)*(J16+K16+L16)", "M17": "=G17*(I17-H17)+G17/(1+$B$1)*(J17+K17+L17)", "M18": "=G18*(I18-H18)+G18/(1+$B$1)*(J18+K18+L18)", "M19": "=G19*(I19-H19)+G19/(1+$B$1)*(J19+K19+L19)", "M20": "=G20*(I20-H20)+G20/(1+$B$1)*(J20+K20+L20)", "M21": "=G21*(I21-H21)+G21/(1+$B$1)*(J21+K21+L21)", "M22": "=G22*(I22-H22)+G22/(1+$B$1)*(J22+K22+L22)", "M23": "=G23*(I23-H23)+G23/(1+$B$1)*(J23+K23+L23)", "M24": "=G24*(I24-H24)+G24/(1+$B$1)*(J24+K24+L24)", "M25": "=G25*(I25-H25)+G25/(1+$B$1)*(J25+K25+L25)"}, "fmt": {"B1": "0.00%", "B2:B3": "0.00", "B4": "#,##0", "D1": "#,##0.00", "D2": "0%", "D3": "#,##0", "D4": "0%", "B6:B25": "0.00000000", "C6:C25": "0%", "D6:D25": "0%", "E6:E25": "#,##0", "F6:F25": "0.000000", "G6:G25": "0.000000", "H6:M25": "#,##0.00", "D27:D29": "#,##0.00"}, "style": {"A5:M5": "head", "A27:A29": "bold", "A1:A4": "bold", "C1:C4": "bold"}, "widths": {"A": 190, "B": 105, "C": 80, "D": 80, "E": 105, "F": 100, "G": 90, "H": 110, "I": 95, "J": 105, "K": 105, "L": 120, "M": 120}, "hints": {"F7": "年初有效＝上一年有效 ×（1−實際死亡率）×（1−實際解約率）。實際死亡率＝表定 × B2，實際解約率＝w × B3。", "G6": "年初的折現因子 (1＋r)^−t。", "H6": "年初收保費，同時付佣金與稅費：lₜ·G·(1−佣金率−稅費率)。", "I6": "每張費用每年按通膨成長；第一年多 3,000 發單費用。", "J6": "年內死亡、年底給付：lₜ·q·倍數·S。", "K6": "沒死的人在年底按解約率解約，領年末解約金。", "L6": "只有第 20 年（t＝19）年底還在的人領滿期金。", "M6": "年初的費用減保費淨收入用 vᵗ；年底的給付再多折一年。", "D27": "把每一年的淨流出現值加總。負數代表保費現值大於給付與費用現值。"}, "xlsx": "xlsx/ch07-bel.xlsx"}};</script><script defer src="assets/sheet.js?v=60230a3a"></script><script defer src="assets/ifrs.js?v=674d7edf"></script>
+</head><body data-page="ch07" data-mode="course" data-course="ifrs17" data-key="ifrs17">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="topbar"><a class="brand" href="index.html" aria-label="IFRS 17 與 TW-ICS 精算實務｜課程筆記首頁"><span>IFRS 17 與 TW-ICS 精算實務</span><span class="sub">｜課程筆記</span></a>
+<div class="pickers"><label for="unitSelect">選擇單元</label><select id="unitSelect" aria-label="選擇單元"><option value="index.html">首頁：課程介紹與使用說明</option><option value="exam.html">工具：測驗模式</option><option value="notes.html">工具：我的重點與筆記</option><option value="ch01.html">第 1 章　利率與現金流折現</option><option value="ch02.html">第 2 章　債券、殖利率曲線與利率風險</option><option value="ch03.html">第 3 章　存活模型與生命表</option><option value="ch04.html">第 4 章　壽險與年金的精算現值</option><option value="ch05.html">第 5 章　保費：等價原則、淨保費與總保費</option><option value="ch06.html">第 6 章　責任準備金</option><option value="ch07.html" selected>第 7 章　精算假設與敏感度</option><option value="ch08.html">第 8 章　IFRS 17 架構</option><option value="ch09.html">第 9 章　履約現金流量與折現率</option><option value="ch10.html">第 10 章　風險調整</option><option value="ch11.html">第 11 章　CSM 與一般衡量模型</option><option value="ch12.html">第 12 章　保費分攤法 PAA</option><option value="ch13.html">第 13 章　變動收費法 VFA</option><option value="ch14.html">第 14 章　再保險、OCI 選擇權、財報表達與過渡</option><option value="ch15.html">第 15 章　各類保險商品的 IFRS 17 評價實作</option><option value="ch16.html">第 16 章　TW-ICS 資本適足制度</option><option value="ch17.html">第 17 章　資產負債管理與台灣壽險業的利率、匯率問題</option><option value="ch18.html">第 18 章　接軌實務與 2026 現況</option><option value="ch19.html">第 19 章　題庫、面試與英文速查</option></select></div></header>
+<main class="wrap" id="main"><nav class="crumbs" aria-label="目前位置"><a href="index.html">首頁</a><span class="sep">›</span><span>課程筆記</span><span class="sep">›</span><span>第 7 章</span></nav><header class="ch-head"><p class=eyebrow>第 7 章</p><h1>精算假設與敏感度</h1><p class="ch-meta"><span>8 節</span><span>1 個 Excel 練習</span><span>4 題練習</span><span>閱讀約 15 分鐘</span></p><details class="ch-toc"><summary>本章目錄（8 節）</summary><ol><li><a href="#s7-1"><span>7.1</span>假設清單</a></li><li><a href="#s7-2"><span>7.2</span>多重脫退：死亡和解約同時發生</a></li><li><a href="#s7-3"><span>7.3</span>解約與保戶行為</a></li><li><a href="#s7-4"><span>7.4</span>費用假設</a></li><li><a href="#s7-5"><span>7.5</span>Excel：一張保單的 BEL</a></li><li><a href="#s7-6"><span>7.6</span>敏感度分析</a></li><li><a href="#s7-7"><span>7.7</span>假設怎麼設定與更新</a></li><li><a href="#s7-8"><span>7.8</span>練習</a></li></ol></details></header>
+<p class="pdf-dl"><a href="pdf/第07章_精算假設與敏感度.pdf" download>下載本單元 PDF</a></p><div class="ch-intro"><p>前幾章每次只放一種不確定：死亡率。真實的保單還會解約、會產生費用、費用會通膨、利率每天在變。這一章把所有<strong>精算假設（actuarial assumptions）</strong>列出來，說明它們怎麼設定、怎麼放進同一個現金流模型，再用敏感度分析看哪一個假設對負債影響最大。你會在 Excel 裡做出一張完整的單張保單 <span class="gl" tabindex="0" role="button" data-g="最佳估計負債">BEL</span> 模型，<a href="ch09.html">第 9 章</a>到<a href="ch11.html">第 11 章</a>都會用到它。</p></div><section class="sec" id="s7-1" data-label="7.1 假設清單"><h2><span class="num">7.1</span>假設清單</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>類別</th>
+<th>假設</th>
+<th>影響的現金流</th>
+<th>資料來源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>發生率</strong></td>
+<td>死亡率、罹病率、殘廢率、長期照顧發生率</td>
+<td>給付</td>
+<td>公司經驗、經驗生命表、再保公司資料</td>
+</tr>
+<tr>
+<td></td>
+<td>死亡率改善</td>
+<td>長期給付</td>
+<td>人口統計、經驗趨勢</td>
+</tr>
+<tr>
+<td><strong>保戶行為</strong></td>
+<td><span class="gl" tabindex="0" role="button" data-g="解約率">解約率</span>、失效率（停繳）、部分提領</td>
+<td>解約給付、未來保費</td>
+<td>公司經驗</td>
+</tr>
+<tr>
+<td></td>
+<td>保單貸款、<span class="gl" tabindex="0" role="button" data-g="年金">年金</span>化選擇、繳清與展期選擇</td>
+<td>給付時點與金額</td>
+<td>公司經驗</td>
+</tr>
+<tr>
+<td><strong>費用</strong></td>
+<td>每張保單維持費、理賠處理費、佣金</td>
+<td>費用</td>
+<td>費用分析</td>
+</tr>
+<tr>
+<td></td>
+<td>費用通膨率</td>
+<td>未來費用</td>
+<td>物價與薪資趨勢</td>
+</tr>
+<tr>
+<td><strong>經濟</strong></td>
+<td>折現率（<span class="gl" tabindex="0" role="button" data-g="殖利率">殖利率</span>曲線）</td>
+<td>所有現金流的<span class="gl" tabindex="0" role="button" data-g="現值">現值</span></td>
+<td>市場資料（第 9 章）</td>
+</tr>
+<tr>
+<td></td>
+<td>投資報酬、宣告利率、分紅</td>
+<td>利變型與分紅商品的給付</td>
+<td>資產配置與公司政策</td>
+</tr>
+</tbody>
+</table></div>
+<p>IFRS 17 對這些假設的要求是<strong>不偏（unbiased）</strong>、<strong>現時（current）</strong>，並反映所有可取得的合理且可佐證的資訊。定價時加的保守成分要拿掉，不確定性另外由<span class="gl" tabindex="0" role="button" data-g="風險調整">風險調整</span>表達（<a href="ch10.html">第 10 章</a>）。</p>
+<p class="plain">即：假設分成發生率、保戶行為、費用、經濟四類；IFRS 17 要求每期用不偏的現時估計。</p></section><section class="sec" id="s7-2" data-label="7.2 多重脫退：死亡和解約同時發生"><h2><span class="num">7.2</span>多重脫退：死亡和解約同時發生</h2>
+<h3>兩種脫退的寫法</h3>
+<p>保單有兩種方式離開：死亡（d）或解約（w）。<strong>多重脫退表（multiple decrement table）</strong>同時追蹤兩者：</p>
+<p>\[l^{(\tau)}_{x+1}=l^{(\tau)}_x\big(1-q^{(d)}_x-q^{(w)}_x\big),\qquad q^{(\tau)}_x=q^{(d)}_x+q^{(w)}_x\]</p>
+<p>\(q^{(d)}_x\)、\(q^{(w)}_x\) 是<strong>相依脫退率（dependent rates）</strong>：在兩種脫退同時存在下，實際因該原因離開的比例。資料或生命表給的通常是<strong>單一脫退率（associated single decrement rate）</strong>\(q'^{(d)}_x\)、\(q'^{(w)}_x\)：假設只有這一種原因時的機率。兩者不一樣，因為解約的人就不會在保單上死亡了。</p>
+<h3>換算取決於時點假設</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>時點假設</th>
+<th>\(q^{(d)}\)</th>
+<th>\(q^{(w)}\)</th>
+<th>例：\(q'^{(d)}=0.002\)、\(q'^{(w)}=5\%\)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解約都在年底</td>
+<td>\(q'^{(d)}\)</td>
+<td>\((1-q'^{(d)})\,q'^{(w)}\)</td>
+<td>0.002、0.0499</td>
+</tr>
+<tr>
+<td>兩者都在年內均勻發生</td>
+<td>\(q'^{(d)}\big(1-\tfrac12q'^{(w)}\big)\)</td>
+<td>\(q'^{(w)}\big(1-\tfrac12q'^{(d)}\big)\)</td>
+<td>0.00195、0.04995</td>
+</tr>
+</tbody>
+</table></div>
+<p>年繳保單的解約多集中在繳費日（保單週年日）前後，模型常假設「年內死亡、年底解約」，本章的 Excel 也這樣做。</p>
+<div class="box derive">
+<div class="bh"><span class="tag">推導</span><span class="bt">均勻發生時的換算</span></div>
+<p>假設兩種原因的單一脫退都在年內均勻分布。在 \([0,1]\) 內，因死亡離開的比例是「還沒解約的人」乘上「死亡的瞬間機率」再積分：</p>
+<p>\[\begin{aligned}q^{(d)}&amp;=\int_0^1{}_tp'^{(w)}\cdot{}_tp'^{(d)}\mu^{(d)}_{x+t}\,dt\\&amp;=\int_0^1\big(1-t\,q'^{(w)}\big)q'^{(d)}\,dt=q'^{(d)}\Big(1-\frac12q'^{(w)}\Big)\end{aligned}\]</p>
+<p>第二個等號用到 UDD 下 \({}_tp'^{(d)}\mu^{(d)}_{x+t}=q'^{(d)}\)（<a href="ch03.html">第 3 章</a>）。</p>
+</div>
+<p class="plain">即：同時有死亡與解約時，用相依脫退率推估有效保單數；換算方式取決於脫退發生的時點假設。</p></section><section class="sec" id="s7-3" data-label="7.3 解約與保戶行為"><h2><span class="num">7.3</span>解約與保戶行為</h2>
+<h3>解約率的形狀</h3>
+<p>解約率通常在前幾年最高（衝動購買、業務員流動、首年保費負擔），之後逐年下降到一個穩定水準。本章模型的基本假設：第 1 年 6%、第 2 年 5%、第 3 年 4%、第 4～5 年 3%、之後 2%。在這個假設下，20 年期保單到第 20 年初只剩約 59.5% 還有效。</p>
+<h3>解約對負債的方向不固定</h3>
+<p>解約時保險公司付出解約金，同時失去未來的保費與給付。對負債的影響要看<strong>解約金和這張保單的負債誰大</strong>：</p>
+<ul>
+<li>保障型（定期壽險、醫療險）：解約金很低或為 0，但保單本身有利潤。解約增加 → 少了未來利潤 → 負債上升（較不利）。有些商品在定價時就依賴解約，叫<strong>解約支撐（lapse-supported）</strong>商品，例如長期看護、終身醫療：保費平準、後期給付高，如果保戶比預期更不會解約，負債大增。</li>
+<li>儲蓄型（生死合險、年金）：解約金接近保單價值。解約增加時，公司失去未來利差，但也提早結清高預定利率的義務。在利率低於預定利率的環境下，解約減少反而不利。</li>
+</ul>
+<h3>動態解約</h3>
+<p>保戶行為會隨市場改變。市場利率明顯高於保單宣告利率或預定利率時，保戶傾向解約轉買新商品，這叫<strong>動態解約（dynamic lapse）</strong>。常見寫法：</p>
+<p>\[w_t=w^{\text{基本}}_t\times\Big[1+k\cdot\max\big(0,\ r^{\text{市場}}_t-r^{\text{宣告}}_t-\text{門檻}\big)\Big]\]</p>
+<p>例：基本解約率 3%，\(k=50\)（利差每 1% 解約率乘數增加 0.5），門檻 0，市場利率 4%、宣告利率 2.5%：\(w=3\%\times(1+50\times1.5\%)=5.25\%\)。2022 年美國升息後，台灣美元利變型保單解約增加，就是這個機制。</p>
+<div class="box tw">
+<div class="bh"><span class="tag">台灣實務</span><span class="bt">台灣的保戶行為特色</span></div>
+<p>台灣保單持有人常用<strong>保單貸款</strong>取得資金，也常因業務員推薦新商品而解約轉保。利變型商品的宣告利率由公司決定，公司調整宣告利率會改變解約與部分提領，假設要和公司的宣告利率政策一起設定。<span class="gl" tabindex="0" role="button" data-g="TW-ICS">TW-ICS</span> 的解約風險壓力情境就是對解約率做上升、下降與大量解約三種衝擊（<a href="ch16.html">第 16 章</a>）。</p>
+</div>
+<p class="plain">即：解約對負債的方向取決於解約金和保單負債的大小；利率環境改變時，解約率也會跟著變。</p></section><section class="sec" id="s7-4" data-label="7.4 費用假設"><h2><span class="num">7.4</span>費用假設</h2>
+<h3>哪些費用可以放進 IFRS 17</h3>
+<p>IFRS 17 的<span class="gl" tabindex="0" role="button" data-g="履約現金流量">履約現金流量</span>只包含<strong>可直接歸屬（directly attributable）</strong>於履行保險合約的費用：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>放進履約現金流量</th>
+<th>不放進</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>理賠處理費用、保單管理、收費</td>
+<td>與保險合約無關的一般管理費（例如部分總公司費用）</td>
+</tr>
+<tr>
+<td><span class="gl" tabindex="0" role="button" data-g="保險取得現金流量">保險取得現金流量</span>（佣金、核保、發單）</td>
+<td>產品開發、教育訓練中無法歸屬的部分</td>
+</tr>
+<tr>
+<td>可以系統合理分攤的固定與變動間接費用</td>
+<td>異常的浪費（例如重大失誤造成的成本）</td>
+</tr>
+</tbody>
+</table></div>
+<p>不能歸屬的費用在發生時直接認列為費用，不進負債。所以 IFRS 17 下，<strong>費用分攤方法</strong>會影響負債與 <span class="gl" tabindex="0" role="button" data-g="合約服務邊際">CSM</span>。</p>
+<h3>通膨</h3>
+<p>每張保單的維持費會隨薪資、物價上漲。本章模型用每年 1,000 元、通膨 2%：第 20 年每張的費用變成 \(1{,}000\times1.02^{19}=1{,}456.81\)。長年期保單的費用假設，通膨率比當期費用水準更重要。</p>
+<p class="plain">即：只有可直接歸屬的費用進 IFRS 17 履約現金流量；長年期商品的費用要考慮通膨。</p></section><section class="sec" id="s7-5" data-label="7.5 Excel：一張保單的 BEL"><h2><span class="num">7.5</span>Excel：一張保單的 BEL</h2>
+<p>把第 4～6 章的元素全部放進一張表：</p>
+<ul>
+<li>每年年初：有效保單 \(l_t\) 繳營業保費，同時付佣金、稅費與費用</li>
+<li>每年年內：死亡，年底給付保額</li>
+<li>每年年底：沒死的人中有比例 \(w\) 解約，領解約金</li>
+<li>第 20 年底：還在的人領滿期金</li>
+<li>全部用折現率 \(r\) 折現</li>
+</ul>
+<p>\[\begin{aligned}\text{BEL}=\sum_{t=0}^{19}\Big[&amp;v^t\big(\text{費用}_t-\text{保費淨收入}_t\big)\\&amp;+v^{t+1}\big(\text{死亡}_t+\text{解約}_t+\text{滿期}_t\big)\Big]\end{aligned}\]</p>
+<p>\(\text{BEL}\) 是負的，代表未來保費現值大於未來給付與費用現值。這張保單在現時假設下預期會賺錢，第 11 章會看到這筆錢變成 CSM。</p>
+<div class="xl-block" id="xl-ch07-bel"><div class="xl-head">Excel 練習　一張保單的最佳估計負債：死亡、解約、費用、折現，一次放進來<small>（ch07-bel）</small></div><ol class="xl-steps"><li>F7 輸入有效保單數公式並向下填滿到 F25；G6 向下填滿到 G25。</li><li>H6～L6 依提示輸入五種現金流，選取 H6:L25 按「向下填滿」。</li><li>M6 輸入 <code>=G6*(I6-H6)+G6/(1+$B$1)*(J6+K6+L6)</code> 並向下填滿，D27 加總得到 BEL（約 −27,316.67）。</li><li>做完後改 B1、B2、B3、D3，看 BEL 怎麼變：利率從 2.5% 改成 2%，BEL 變成約 −4,072.80。</li></ol><div class="xl" data-sheet="ch07-bel"></div></div>
+
+<div class="box excel">
+<div class="bh"><span class="tag">在 Excel 裡做</span><span class="bt">讓假設可以切換</span></div>
+<p>所有假設都放在表頭的格子（B1:B4、D1:D4），現金流公式只參照它們。做敏感度分析時只改表頭，整張表自動重算。這是精算模型的基本紀律：<strong>假設、資料、計算分開</strong>，改假設不改公式。</p>
+</div>
+<p class="plain">即：BEL＝每年「費用－保費」與「給付＋解約＋滿期」的機率加權現值加總；假設集中在表頭，方便切換。</p></section><section class="sec" id="s7-6" data-label="7.6 敏感度分析"><h2><span class="num">7.6</span>敏感度分析</h2>
+<h3>結果</h3>
+<p>用上面的模型，基本情境 BEL \(=-27{,}316.67\)。一次只改一個假設：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情境</th>
+<th>BEL</th>
+<th>變動</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基本情境</td>
+<td class="n">−27,316.67</td>
+<td>—</td>
+</tr>
+<tr>
+<td>折現率 −0.5%（2.0%）</td>
+<td class="n">−4,072.80</td>
+<td class="n">+23,243.87</td>
+</tr>
+<tr>
+<td>折現率 +0.5%（3.0%）</td>
+<td class="n">−47,729.04</td>
+<td class="n">−20,412.37</td>
+</tr>
+<tr>
+<td>折現率 −1%（1.5%）</td>
+<td class="n">+22,354.19</td>
+<td class="n">+49,670.86</td>
+</tr>
+<tr>
+<td>解約率 ×1.5</td>
+<td class="n">−25,847.32</td>
+<td class="n">+1,469.35</td>
+</tr>
+<tr>
+<td>解約率 ×0.5</td>
+<td class="n">−29,138.42</td>
+<td class="n">−1,821.75</td>
+</tr>
+<tr>
+<td>每張費用 +10%</td>
+<td class="n">−25,881.91</td>
+<td class="n">+1,434.76</td>
+</tr>
+<tr>
+<td>費用通膨 3%</td>
+<td class="n">−26,049.77</td>
+<td class="n">+1,266.90</td>
+</tr>
+<tr>
+<td>死亡率 +10%</td>
+<td class="n">−26,765.14</td>
+<td class="n">+551.53</td>
+</tr>
+</tbody>
+</table></div>
+<figure id="fig-ch07-tornado"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="BEL 對各假設的敏感度" style="font-family:inherit;max-width:640px;width:100%"><defs><clipPath id="c958e2bfe"><rect x="150" y="28" width="466" height="226"/></clipPath></defs><line x1="199.1" x2="199.1" y1="30" y2="252" stroke="#d7dee6"/><text x="199.1" y="270" text-anchor="middle" font-size="12" fill="#5b6b7a">-20,000</text><line x1="280.8" x2="280.8" y1="30" y2="252" stroke="#d7dee6"/><text x="280.8" y="270" text-anchor="middle" font-size="12" fill="#5b6b7a">-10,000</text><line x1="362.6" x2="362.6" y1="30" y2="252" stroke="#d7dee6"/><text x="362.6" y="270" text-anchor="middle" font-size="12" fill="#5b6b7a">0</text><line x1="444.3" x2="444.3" y1="30" y2="252" stroke="#d7dee6"/><text x="444.3" y="270" text-anchor="middle" font-size="12" fill="#5b6b7a">+10,000</text><line x1="526.1" x2="526.1" y1="30" y2="252" stroke="#d7dee6"/><text x="526.1" y="270" text-anchor="middle" font-size="12" fill="#5b6b7a">+20,000</text><rect x="362.6" y="41.1" width="190.0" height="33.3" fill="#b4232c" fill-opacity="0.85"/><rect x="195.7" y="41.1" width="166.9" height="33.3" fill="#2b6cb0" fill-opacity="0.85"/><text x="142" y="61.8" text-anchor="end" font-size="13" fill="#1d2a36">折現率 ±0.5%</text><text x="557.6" y="61.8" text-anchor="start" font-size="11.5" fill="#5b6b7a">+23,244</text><text x="190.7" y="61.8" text-anchor="end" font-size="11.5" fill="#5b6b7a">-20,412</text><rect x="362.6" y="96.6" width="12.0" height="33.3" fill="#b4232c" fill-opacity="0.85"/><rect x="347.7" y="96.6" width="14.9" height="33.3" fill="#2b6cb0" fill-opacity="0.85"/><text x="142" y="117.2" text-anchor="end" font-size="13" fill="#1d2a36">解約率 ×1.5／×0.5</text><text x="379.6" y="117.2" text-anchor="start" font-size="11.5" fill="#5b6b7a">+1,469</text><text x="342.7" y="117.2" text-anchor="end" font-size="11.5" fill="#5b6b7a">-1,822</text><rect x="362.6" y="152.1" width="11.7" height="33.3" fill="#b4232c" fill-opacity="0.85"/><rect x="350.8" y="152.1" width="11.7" height="33.3" fill="#2b6cb0" fill-opacity="0.85"/><text x="142" y="172.8" text-anchor="end" font-size="13" fill="#1d2a36">費用 ±10%</text><text x="379.3" y="172.8" text-anchor="start" font-size="11.5" fill="#5b6b7a">+1,435</text><text x="345.8" y="172.8" text-anchor="end" font-size="11.5" fill="#5b6b7a">-1,435</text><rect x="362.6" y="207.6" width="4.5" height="33.3" fill="#b4232c" fill-opacity="0.85"/><rect x="358.0" y="207.6" width="4.5" height="33.3" fill="#2b6cb0" fill-opacity="0.85"/><text x="142" y="228.2" text-anchor="end" font-size="13" fill="#1d2a36">死亡率 ±10%</text><text x="372.1" y="228.2" text-anchor="start" font-size="11.5" fill="#5b6b7a">+552</text><text x="353.0" y="228.2" text-anchor="end" font-size="11.5" fill="#5b6b7a">-552</text><line x1="362.6" x2="362.6" y1="30" y2="252" stroke="#1d2a36"/><text x="383" y="292" text-anchor="middle" font-size="13" fill="#1d2a36">BEL 變動（元，保額 100 萬）　紅：利率降、解約升、費用升、死亡率升</text></svg><figcaption>同一張 20 年生死合險，折現率的影響是其他假設的十倍以上</figcaption></figure>
+
+<h3>讀法</h3>
+<ul>
+<li><strong>折現率</strong>主導一切：利率下降 1%，BEL 由負轉正，這張保單從預期賺錢變成<strong><span class="gl" tabindex="0" role="button" data-g="虧損性合約">虧損性合約</span></strong>。滿期金在第 20 年，<span class="gl" tabindex="0" role="button" data-g="存續期間">存續期間</span>長，現值對利率非常敏感（<a href="ch02.html">第 2 章</a>）。</li>
+<li><strong>解約率</strong>：基本情境下解約金低於保單的未來價值，解約增加讓公司失去未來利潤，BEL 上升。</li>
+<li><strong>死亡率</strong>：生死合險的<span class="gl" tabindex="0" role="button" data-g="危險保額">危險保額</span>小（<a href="ch06.html">第 6 章</a>），死亡率變動 10% 只影響約 550 元。換成定期壽險，死亡率就是最重要的假設。</li>
+<li>敏感度<strong>不對稱</strong>：利率降 0.5% 的影響比升 0.5% 大，這是<span class="gl" tabindex="0" role="button" data-g="凸性">凸性</span>。</li>
+</ul>
+<h3>各類商品的關鍵假設</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>商品</th>
+<th>最敏感的假設</th>
+<th>方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定期壽險、終身壽險（保障型）</td>
+<td>死亡率、解約率</td>
+<td>死亡率上升不利；解約上升通常不利</td>
+</tr>
+<tr>
+<td>生死合險、利變型壽險（儲蓄型）</td>
+<td>折現率、解約率、宣告利率</td>
+<td>利率下降不利</td>
+</tr>
+<tr>
+<td>即期與遞延年金</td>
+<td>死亡率改善（長壽）、折現率</td>
+<td>死亡率下降不利</td>
+</tr>
+<tr>
+<td>醫療險、長期照顧險</td>
+<td>罹病率、醫療通膨、解約率</td>
+<td>發生率與醫療費用上升不利；解約下降不利</td>
+</tr>
+<tr>
+<td>投資型保單</td>
+<td>費用、解約率、帳戶價值報酬</td>
+<td>費用上升、解約上升（失去管理費）不利</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box interview">
+<div class="bh"><span class="tag">面試這樣講</span><span class="bt">面試這樣講：哪個假設最重要</span></div>
+<p>要看商品。保障型商品最敏感的是發生率與解約，儲蓄型和年金最敏感的是利率。以 20 年生死合險為例，折現率差 0.5% 的影響是死亡率差 10% 的四十倍。台灣壽險業的負債以長年期儲蓄型保單為主，所以 IFRS 17 與 TW-ICS 下最大的課題是利率。</p>
+</div>
+<p class="plain">即：敏感度分析一次改一個假設；長年期儲蓄商品最敏感的是折現率，保障型商品最敏感的是發生率與解約。</p></section><section class="sec" id="s7-7" data-label="7.7 假設怎麼設定與更新"><h2><span class="num">7.7</span>假設怎麼設定與更新</h2>
+<h3>流程</h3>
+<ol>
+<li><strong>經驗研究（experience study）</strong>：按商品、性別、年齡、保單年度分組，計算實際對預期（<span class="gl" tabindex="0" role="button" data-g="實際對預期比率">A/E</span>，<a href="ch03.html">第 3 章</a>）。</li>
+<li><strong>可信度調整</strong>：資料少的組別，以 \(Z\times\) 公司經驗 \(+(1-Z)\times\) 產業表 混合，\(Z\) 是<strong>可信度因子（credibility factor）</strong>。常用的有限波動可信度：死亡人數達到門檻（例如 1,082 件）給予完全可信，否則 \(Z=\sqrt{n/1{,}082}\)。</li>
+<li><strong>趨勢與未來調整</strong>：死亡率改善、醫療通膨、預期的商品或政策變動。</li>
+<li><strong>審核與核准</strong>：精算部門提出、風險管理與高階管理層核准，簽證精算人員出具意見。</li>
+<li><strong>每期更新</strong>：IFRS 17 要求每個報導期間檢視；假設變動對未來服務的影響調整 CSM（<a href="ch11.html">第 11 章</a>），對過去與當期服務的影響進損益。</li>
+</ol>
+<div class="box derive">
+<div class="bh"><span class="tag">推導</span><span class="bt">1,082 從哪裡來</span></div>
+<p>死亡件數 \(N\) 近似卜瓦松分布。要求 \(\Pr\big(|N-E[N]|\le5\%\,E[N]\big)\ge90\%\)，常態近似下需要</p>
+<p>\[\begin{gathered}1.645\sqrt{E[N]}\le0.05\,E[N]\\\Rightarrow\ E[N]\ge\Big(\frac{1.645}{0.05}\Big)^2=1{,}082\end{gathered}\]</p>
+<p>所以經驗死亡件數達到約 1,082 件時，可以完全採用公司自己的經驗。</p>
+</div>
+<p class="plain">即：假設來自經驗研究，資料不足時用可信度與產業表混合；IFRS 17 下每期更新，變動依是否與未來服務有關分別進 CSM 或損益。</p></section><section class="sec" id="s7-8" data-label="7.8 練習"><h2><span class="num">7.8</span>練習</h2>
+<article class="q" id="q7-1">
+<div class="q-meta">
+<h4><a href="#q7-1">練習 7-1</a></h4><span class="q-title">多重脫退</span></div>
+<div class="q-text">
+<p>某年齡 \(q'^{(d)}=0.004\)、\(q'^{(w)}=0.08\)。在「解約都在年底」與「兩者在年內均勻發生」兩種假設下，相依脫退率各是多少？1,000 張保單一年後剩幾張？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>年底解約：\(q^{(d)}=0.004\)，\(q^{(w)}=0.996\times0.08=0.07968\)；剩 \(1{,}000\times(1-0.004-0.07968)=916.32\)。
+均勻發生：\(q^{(d)}=0.004\times(1-0.04)=0.00384\)，\(q^{(w)}=0.08\times(1-0.002)=0.07984\)；剩 \(1{,}000\times(1-0.00384-0.07984)=916.32\)。
+兩種假設下剩下的張數相同（都是 \((1-q'^{(d)})(1-q'^{(w)})\)），差別只在死亡與解約各占多少。</p>
+</div>
+</article>
+<article class="q" id="q7-2">
+<div class="q-meta">
+<h4><a href="#q7-2">練習 7-2</a></h4><span class="q-title">動態解約</span></div>
+<div class="q-text">
+<p>基本解約率 2%，\(k=40\)，門檻 0.5%。市場利率 4.5%、宣告利率 2.75% 時，解約率是多少？市場利率 3% 時呢？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>利差 \(4.5\%-2.75\%-0.5\%=1.25\%\)，\(w=2\%\times(1+40\times1.25\%)=3\%\)。
+市場利率 3%：\(3\%-2.75\%-0.5\%&lt;0\)，取 0，\(w=2\%\)。</p>
+</div>
+</article>
+<article class="q" id="q7-3">
+<div class="q-meta">
+<h4><a href="#q7-3">練習 7-3</a></h4><span class="q-title">解讀敏感度</span></div>
+<div class="q-text">
+<p><a href="#s7-6">7.6 節</a>的表中，折現率 −1% 讓 BEL 由負轉正。在 IFRS 17 下，如果這是合約開始時的情況，會怎麼處理？如果是合約開始後利率才下降呢？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>合約開始時 BEL＋RA 大於 0，屬於虧損性合約，虧損在第一天全額認列，CSM 為 0（<a href="ch11.html">第 11 章</a>）。
+合約開始後利率下降：折現率變動屬於財務風險，一般衡量模型下不調整 CSM，而是作為<strong>保險財務費用</strong>進損益或 OCI（第 11、14 章）。所以同樣的利率下降，發生在開始時與開始後，會計處理不同。</p>
+</div>
+</article>
+<article class="q" id="q7-4">
+<div class="q-meta">
+<h4><a href="#q7-4">練習 7-4</a></h4><span class="q-title">可信度</span></div>
+<div class="q-text">
+<p>某商品過去 3 年實際死亡 270 件，產業表預期 300 件。用有限波動可信度（完全可信門檻 1,082 件），最佳估計的 A/E 應設為多少？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>公司 A/E \(=270/300=90\%\)。\(Z=\sqrt{270/1{,}082}=0.4995\)。混合後 \(0.4995\times90\%+0.5005\times100\%=95.0\%\)。
+即：資料不足時，最佳估計會往產業表靠攏。</p>
+</div>
+</article>
+<div class="box sum">
+<div class="bh"><span class="tag">本節總結</span></div>
+<ul>
+<li>假設分成發生率、保戶行為、費用、經濟四類；IFRS 17 要求不偏、現時、每期更新。</li>
+<li>多重脫退下用相依脫退率推估有效保單；死亡與解約的換算取決於時點假設。</li>
+<li>解約對負債的方向取決於解約金與保單價值的比較；利率變動會引發動態解約。</li>
+<li>只有可直接歸屬的費用進履約現金流量；長年期商品要考慮費用通膨。</li>
+<li>敏感度分析：長年期儲蓄商品最敏感的是折現率，保障型是發生率與解約，年金是長壽。</li>
+<li>假設來自經驗研究與可信度調整；變動影響未來服務的部分調整 CSM。</li>
+</ul>
+</div></section>
+<nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="ch06.html"><small>← 上一章</small>第 6 章　責任準備金</a><a class="next" href="ch08.html"><small>下一章 →</small>第 8 章　IFRS 17 架構</a></nav></main>
+<footer class="site-foot"><span>IFRS 17 與 TW-ICS 精算實務｜課程筆記</span></footer>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/search.js?v=f3e3338a"></script>
+<script src="assets/glossary.js?v=9d6eaa44"></script>
+<script src="assets/site.js?v=484e1572"></script>
+</body></html>

@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 8 章 IFRS 17 架構｜IFRS 17 與 TW-ICS 精算實務</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('notes:theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=ffd5af7f">
+<link rel="stylesheet" href="assets/ifrs.css?v=340f8653"><script>window.SHEETS={"ch08-blocks": {"id": "ch08-blocks", "title": "初始認列：三個群組的 FCF、CSM 與損失成分", "rows": 19, "cols": 4, "cells": {"A1": "項目", "B1": "群組 A", "C1": "群組 B", "D1": "群組 C", "A2": "躉繳保費（期初收）", "B2": 1000, "C2": 1000, "D2": 2000, "A3": "取得成本（期初付）", "B3": 100, "C3": 100, "D3": 300, "A4": "第 1 年底理賠", "B4": 400, "C4": 250, "D4": 400, "A5": "第 2 年底理賠", "B5": 400, "C5": 250, "D5": 400, "A6": "第 3 年底理賠", "B6": 400, "C6": 250, "D6": 400, "A7": "折現率", "B7": 0, "C7": 0, "D7": 0.05, "A8": "風險調整 RA", "B8": 0, "C8": 0, "D8": 240, "A10": "理賠現值", "A11": "預期未來現金流出現值", "A12": "預期未來現金流入現值", "A13": "未來現金流量淨現值（流出−流入）", "A14": "履約現金流量 FCF＝淨現值＋RA", "A15": "CSM＝max(−FCF, 0)", "A16": "損失成分 LC＝max(FCF, 0)", "A17": "保險合約負債 LRC（收付後）", "A18": "第一天損益（負數為損失）", "A19": "判斷"}, "targets": {"B10": "=B4/(1+B7)+B5/(1+B7)^2+B6/(1+B7)^3", "B11": "=B10+B3", "B12": "=B2", "B13": "=B11-B12", "B14": "=B13+B8", "B15": "=MAX(-B14,0)", "B16": "=MAX(B14,0)", "B17": "=B14+B15+B2-B3", "B18": "=-B16", "B19": "=IF(B16>0,\"虧損性\",\"獲利\")", "C10": "=C4/(1+C7)+C5/(1+C7)^2+C6/(1+C7)^3", "D10": "=D4/(1+D7)+D5/(1+D7)^2+D6/(1+D7)^3", "C11": "=C10+C3", "D11": "=D10+D3", "C12": "=C2", "D12": "=D2", "C13": "=C11-C12", "D13": "=D11-D12", "C14": "=C13+C8", "D14": "=D13+D8", "C15": "=MAX(-C14,0)", "D15": "=MAX(-D14,0)", "C16": "=MAX(C14,0)", "D16": "=MAX(D14,0)", "C17": "=C14+C15+C2-C3", "D17": "=D14+D15+D2-D3", "C18": "=-C16", "D18": "=-D16", "C19": "=IF(C16>0,\"虧損性\",\"獲利\")", "D19": "=IF(D16>0,\"虧損性\",\"獲利\")"}, "fmt": {"B2:D6": "#,##0", "B7:D7": "0.0%", "B8:D8": "#,##0", "B10:D18": "#,##0.00"}, "style": {"A1:D1": "head", "A10:A19": "bold"}, "widths": {"A": 260, "B": 120, "C": 120, "D": 120}, "hints": {"B10": "三年理賠各自折現：400/(1+r)＋400/(1+r)²＋400/(1+r)³。", "B11": "流出＝理賠現值＋取得成本（取得成本在期初付，不用折現）。", "B14": "FCF＝未來現金流量淨現值＋風險調整。", "B15": "FCF 為負代表有利潤，利潤放進 CSM。", "B16": "FCF 為正代表虧損，CSM 為 0，虧損立即認列並記錄損失成分。", "B17": "收保費、付佣金之後，負債＝FCF＋CSM，再加上「已收保費−已付取得成本」這兩筆已經發生的現金流（它們從未來現金流移到過去）。", "B19": "用 IF 判斷是否為虧損性群組。"}, "xlsx": "xlsx/ch08-blocks.xlsx"}};</script><script defer src="assets/sheet.js?v=60230a3a"></script><script defer src="assets/ifrs.js?v=674d7edf"></script>
+</head><body data-page="ch08" data-mode="course" data-course="ifrs17" data-key="ifrs17">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="topbar"><a class="brand" href="index.html" aria-label="IFRS 17 與 TW-ICS 精算實務｜課程筆記首頁"><span>IFRS 17 與 TW-ICS 精算實務</span><span class="sub">｜課程筆記</span></a>
+<div class="pickers"><label for="unitSelect">選擇單元</label><select id="unitSelect" aria-label="選擇單元"><option value="index.html">首頁：課程介紹與使用說明</option><option value="exam.html">工具：測驗模式</option><option value="notes.html">工具：我的重點與筆記</option><option value="ch01.html">第 1 章　利率與現金流折現</option><option value="ch02.html">第 2 章　債券、殖利率曲線與利率風險</option><option value="ch03.html">第 3 章　存活模型與生命表</option><option value="ch04.html">第 4 章　壽險與年金的精算現值</option><option value="ch05.html">第 5 章　保費：等價原則、淨保費與總保費</option><option value="ch06.html">第 6 章　責任準備金</option><option value="ch07.html">第 7 章　精算假設與敏感度</option><option value="ch08.html" selected>第 8 章　IFRS 17 架構</option><option value="ch09.html">第 9 章　履約現金流量與折現率</option><option value="ch10.html">第 10 章　風險調整</option><option value="ch11.html">第 11 章　CSM 與一般衡量模型</option><option value="ch12.html">第 12 章　保費分攤法 PAA</option><option value="ch13.html">第 13 章　變動收費法 VFA</option><option value="ch14.html">第 14 章　再保險、OCI 選擇權、財報表達與過渡</option><option value="ch15.html">第 15 章　各類保險商品的 IFRS 17 評價實作</option><option value="ch16.html">第 16 章　TW-ICS 資本適足制度</option><option value="ch17.html">第 17 章　資產負債管理與台灣壽險業的利率、匯率問題</option><option value="ch18.html">第 18 章　接軌實務與 2026 現況</option><option value="ch19.html">第 19 章　題庫、面試與英文速查</option></select></div></header>
+<main class="wrap" id="main"><nav class="crumbs" aria-label="目前位置"><a href="index.html">首頁</a><span class="sep">›</span><span>課程筆記</span><span class="sep">›</span><span>第 8 章</span></nav><header class="ch-head"><p class=eyebrow>第 8 章</p><h1>IFRS 17 架構</h1><p class="ch-meta"><span>8 節</span><span>1 個 Excel 練習</span><span>3 題練習</span><span>閱讀約 12 分鐘</span></p><details class="ch-toc"><summary>本章目錄（8 節）</summary><ol><li><a href="#s8-1"><span>8.1</span>保險公司的財報為什麼難做</a></li><li><a href="#s8-2"><span>8.2</span>什麼是保險合約</a></li><li><a href="#s8-3"><span>8.3</span>拆分：哪些部分要拿出去</a></li><li><a href="#s8-4"><span>8.4</span>彙總層級：組合、群組、年度</a></li><li><a href="#s8-5"><span>8.5</span>什麼時候認列</a></li><li><a href="#s8-6"><span>8.6</span>合約界限</a></li><li><a href="#s8-7"><span>8.7</span>三塊積木</a></li><li><a href="#s8-8"><span>8.8</span>練習</a></li></ol></details></header>
+<p class="pdf-dl"><a href="pdf/第08章_IFRS17架構.pdf" download>下載本單元 PDF</a></p><div class="ch-intro"><p>第一部分算的是「一張保單值多少」。第二部分換成會計的問題：這個值要怎麼放進財務報表，利潤要在哪一年認列？<strong>IFRS 17《保險合約》</strong>是國際會計準則理事會（IASB）在 2017 年 5 月發布、2020 年 6 月修訂的保險會計準則，國際上自 2023 年起適用，台灣自 2026 年 1 月 1 日起適用。這一章先講它要解決的問題，再依準則的順序走一遍：什麼是保險合約、哪些要拆出去、怎麼分組、什麼時候認列、合約界限在哪裡，最後組出 <span class="gl" tabindex="0" role="button" data-g="最佳估計負債">BEL</span>、<span class="gl" tabindex="0" role="button" data-g="風險調整">RA</span>、<span class="gl" tabindex="0" role="button" data-g="合約服務邊際">CSM</span> 三塊積木。</p></div><section class="sec" id="s8-1" data-label="8.1 保險公司的財報為什麼難做"><h2><span class="num">8.1</span>保險公司的財報為什麼難做</h2>
+<p>一般公司收錢、交貨、認列收入幾乎同時發生。一張 20 年期壽險，公司今天收保費，未來 20 年才陸續提供保障、支付理賠。財報要回答三個問題：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>問題</th>
+<th>舊制（IFRS 4 下的台灣實務）的作法</th>
+<th>IFRS 17 的作法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>利潤在哪一年認列？</td>
+<td>保費收入按收現入帳，準備金用鎖定假設提存，利潤認列時點受準備金制度影響</td>
+<td>預期利潤放進 <strong>CSM</strong>，隨保障提供逐期認列；第一天不認列利得</td>
+</tr>
+<tr>
+<td>負債用什麼利率折現？</td>
+<td>發單時的預定利率，之後不變</td>
+<td>每期用<strong>現時折現率</strong>重新衡量</td>
+</tr>
+<tr>
+<td>資產與負債尺規一致嗎？</td>
+<td>資產依 IFRS 9 用公允價值，負債用<span class="gl" tabindex="0" role="button" data-g="鎖定利率">鎖定利率</span>，利率變動只反映在資產端</td>
+<td>負債也用現時利率，兩邊對利率的反應可以對齊；搭配 <strong><span class="gl" tabindex="0" role="button" data-g="其他綜合損益">OCI</span> 選擇權</strong>處理損益波動</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>IFRS 4</strong> 在 2004 年發布，定位是過渡安排：允許各國沿用既有的保險會計，只要求基本揭露。結果各國作法不同、無法比較。IFRS 17 是一套統一的衡量模型。</p>
+<p class="plain">即：IFRS 17 要解決利潤認列時點、折現率、資產負債尺規一致這三件事。</p></section><section class="sec" id="s8-2" data-label="8.2 什麼是保險合約"><h2><span class="num">8.2</span>什麼是保險合約</h2>
+<h3>定義</h3>
+<p><strong>保險合約（insurance contract）</strong>：一方（發行人）接受另一方（保單持有人）的<strong>顯著保險風險（significant insurance risk）</strong>，約定在特定不確定未來事件（保險事故）對保單持有人造成不利影響時給予補償。</p>
+<p>判斷重點：</p>
+<ul>
+<li><strong>保險風險</strong>是非財務風險，從保單持有人移轉到發行人。死亡、疾病、車禍、火災都是；利率、匯率、股價這類財務變數本身不是。</li>
+<li><strong>顯著</strong>：只要存在任何一個具商業實質的情境，讓發行人在事故發生時要多付的金額相對顯著，就算顯著（B18）。不是看機率大小。</li>
+<li>判斷以<strong>單一合約</strong>為準，只在合約開始時判斷一次。</li>
+</ul>
+<h3>例子</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>合約</th>
+<th>是否為保險合約</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定期壽險</td>
+<td>是</td>
+<td>死亡時給付保額，沒死不付</td>
+</tr>
+<tr>
+<td>躉繳 6 年期儲蓄險，死亡給付＝保單價值的 101%</td>
+<td>不是（保險風險不顯著）</td>
+<td>死亡與否給付幾乎相同，適用 IFRS 9</td>
+</tr>
+<tr>
+<td>同上，但死亡給付＝已繳保費的 130%</td>
+<td>通常是</td>
+<td>早期死亡時多付約 30%，保險風險顯著</td>
+</tr>
+<tr>
+<td>變額<span class="gl" tabindex="0" role="button" data-g="年金">年金</span>，提供最低身故保證</td>
+<td>是</td>
+<td>帳戶價值下跌時死亡要補足保證</td>
+</tr>
+<tr>
+<td>產品保固（製造商提供）</td>
+<td>範圍外</td>
+<td>適用 IFRS 15</td>
+</tr>
+<tr>
+<td>信用保證合約</td>
+<td>可選 IFRS 9 或 IFRS 17</td>
+<td>依公司過去的會計政策</td>
+</tr>
+</tbody>
+</table></div>
+<p>有<strong>裁量參與特性（discretionary participation features）</strong>的投資合約，即使沒有保險風險，也適用 IFRS 17（例如部分分紅型投資合約）。</p>
+<p class="plain">即：保險合約的核心是移轉顯著的非財務風險；保險風險不顯著的儲蓄商品適用 IFRS 9。</p></section><section class="sec" id="s8-3" data-label="8.3 拆分：哪些部分要拿出去"><h2><span class="num">8.3</span>拆分：哪些部分要拿出去</h2>
+<p>一張保險合約可能包含不屬於保險的部分。IFRS 17 第 11～13 段要求拆分三種：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>組成部分</th>
+<th>拆出去的條件</th>
+<th>拆出後適用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>嵌入式衍生工具</strong></td>
+<td>與主合約經濟特性不緊密相關</td>
+<td>IFRS 9</td>
+</tr>
+<tr>
+<td><strong>可區分的<span class="gl" tabindex="0" role="button" data-g="投資組成部分">投資組成部分</span>（distinct investment component）</strong></td>
+<td>與保險部分不高度相關，且市場上單獨銷售同樣的合約</td>
+<td>IFRS 9</td>
+</tr>
+<tr>
+<td><strong>可區分的商品或勞務</strong></td>
+<td>保單持有人可以單獨受益</td>
+<td>IFRS 15</td>
+</tr>
+</tbody>
+</table></div>
+<p>台灣多數儲蓄型壽險的投資組成部分（滿期金、解約金）和保險部分高度相關（死亡就不會領滿期金），所以<strong>不拆分</strong>，留在 IFRS 17 裡衡量。但<strong>投資組成部分</strong>仍有特別處理：它不算保險收入，也不算保險服務費用（第 11、14 章）。</p>
+<div class="box key">
+<div class="bh"><span class="tag">重點</span><span class="bt">投資組成部分</span></div>
+<p><strong>投資組成部分（investment component）</strong>是不論保險事故是否發生，保險公司都要還給保單持有人的金額。生死合險的滿期金、終身壽險的解約金都含有投資組成部分。保戶繳 100 萬、6 年後一定拿回 105 萬的商品，這 100 萬在 IFRS 17 下幾乎全是投資組成部分，保險收入接近零。</p>
+</div>
+<p class="plain">即：可區分的衍生工具、投資、勞務要拆出去；不可區分的投資組成部分留在 IFRS 17，但排除在收入與費用之外。</p></section><section class="sec" id="s8-4" data-label="8.4 彙總層級：組合、群組、年度"><h2><span class="num">8.4</span>彙總層級：組合、群組、年度</h2>
+<p>IFRS 17 的衡量單位不是單張保單，而是<strong>合約群組（group of contracts）</strong>。分三層（第 14～24 段）：</p>
+<ol>
+<li><strong>合約組合（portfolio）</strong>：風險相似且一起管理的合約。台幣利變型壽險與美元利變型壽險名稱幾乎一樣，但幣別與利率環境不同，要分成兩個組合。</li>
+<li><strong>獲利性分組</strong>：每個組合在初始認列時再分三群：
+   - 初始認列時即為<strong>虧損性（onerous）</strong>
+   - 無重大可能於後續變成虧損性
+   - 其餘</li>
+<li><strong>年度群組（annual cohort）</strong>：同一群組內不得包含發行時間相隔超過一年的合約（第 22 段）。</li>
+</ol>
+<p>分組在初始認列時決定，之後不再重新分組。</p>
+<div class="box intuit">
+<div class="bh"><span class="tag">直覺</span><span class="bt">為什麼要切這麼細</span></div>
+<p>如果可以把賺錢和虧錢的保單、不同年度的保單混在一起，賺錢的會蓋掉虧錢的，虧損就不會被認列。年度群組與獲利性分組，讓虧損在發生的那一群、那一年就被看到。</p>
+</div>
+<div class="box tw">
+<div class="bh"><span class="tag">台灣實務</span><span class="bt">台灣：一個組合會有幾個群組</span></div>
+<p>一家壽險公司若有 30 個組合，每年新契約各切三群，十年後就有 900 個群組，每一個都要追蹤自己的 CSM、鎖定利率、<span class="gl" tabindex="0" role="button" data-g="保障單位">保障單位</span>。這是 IFRS 17 系統建置最大的工程之一。</p>
+</div>
+<p class="plain">即：衡量單位是「組合 × 獲利性 × 年度」的群組；分組在初始認列時決定，不重新分組。</p></section><section class="sec" id="s8-5" data-label="8.5 什麼時候認列"><h2><span class="num">8.5</span>什麼時候認列</h2>
+<p>合約群組在下列三個時點<strong>最早者</strong>認列（第 25 段）：</p>
+<ol>
+<li>保障期間開始</li>
+<li>保單持有人第一筆保費到期日（沒有到期日時，以收到日）</li>
+<li>對<span class="gl" tabindex="0" role="button" data-g="虧損性合約">虧損性群組</span>，事實顯示該群組為虧損性的時點</li>
+</ol>
+<p>例：保單 2026 年 1 月 1 日起保，保費 2025 年 12 月 20 日到期、12 月 15 日先收到。認列日是 12 月 20 日（保費到期日）。12 月 15 日收到的錢，在認列前先記為預收款，認列時併入群組。</p>
+<p class="plain">即：認列時點取保障開始、首期保費到期、確認虧損三者中最早的那一天。</p></section><section class="sec" id="s8-6" data-label="8.6 合約界限"><h2><span class="num">8.6</span>合約界限</h2>
+<p><strong>合約界限（contract boundary）</strong>決定哪些未來現金流放進衡量（第 34 段、B61～B66）。只有在公司<strong>有權要求保費、或有實質義務提供服務</strong>的期間內的現金流才算。當公司<strong>有實際能力重新評估風險並據以重新訂價</strong>時，邊界就在那裡結束。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>合約</th>
+<th>合約界限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>終身壽險，保費保證不變</td>
+<td>到終身</td>
+</tr>
+<tr>
+<td>一年期醫療險，每年可依個別風險重新訂價</td>
+<td>一年</td>
+</tr>
+<tr>
+<td>一年期醫療險，<strong>保證續保</strong>且只能按整個組合調整費率、費率不反映個人風險</td>
+<td>若組合的重新訂價可以完全反映組合風險，界限在下次重新訂價日；否則延伸</td>
+</tr>
+<tr>
+<td>定期壽險附加的保證續保權（不可重新核保）</td>
+<td>包含續保期間</td>
+</tr>
+</tbody>
+</table></div>
+<p>界限外的現金流（例如可重新訂價後的續保保費）屬於未來的新合約，不放進現在的衡量。</p>
+<p class="plain">即：合約界限止於公司可以重新評估風險並重新訂價的時點；界限內的現金流才進入衡量。</p></section><section class="sec" id="s8-7" data-label="8.7 三塊積木"><h2><span class="num">8.7</span>三塊積木</h2>
+<h3>結構</h3>
+<p>\[\text{保險合約負債}=\underbrace{\text{BEL}+\text{RA}}_{\text{履約現金流量 FCF}}+\text{CSM}\]</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>積木</th>
+<th>全名</th>
+<th>怎麼得到</th>
+<th>章節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BEL</strong></td>
+<td>最佳估計負債（未來現金流量<span class="gl" tabindex="0" role="button" data-g="現值">現值</span>，PVFCF）</td>
+<td>機率加權的未來現金流，用現時折現率折現</td>
+<td>第 9 章</td>
+</tr>
+<tr>
+<td><strong>RA</strong></td>
+<td>非財務風險之風險調整</td>
+<td>承擔非財務風險所要求的補償</td>
+<td>第 10 章</td>
+</tr>
+<tr>
+<td><strong>CSM</strong></td>
+<td>合約服務邊際</td>
+<td>初始認列時讓負債等於零利得的餘額</td>
+<td>第 11 章</td>
+</tr>
+</tbody>
+</table></div>
+<p>BEL 與 RA 各有自己的衡量方法；<strong>CSM 是餘額</strong>：初始認列時 \(\text{CSM}_0=\max(0,\,-\text{FCF}_0)\)，讓第一天不產生利得。<span class="gl" tabindex="0" role="button" data-g="履約現金流量">FCF</span> 為正（虧損）時 CSM 為 0，虧損立即認列，並記錄<strong><span class="gl" tabindex="0" role="button" data-g="損失成分">損失成分</span>（loss component）</strong>。</p>
+<div class="xl-block" id="xl-ch08-blocks"><div class="xl-head">Excel 練習　初始認列：三個群組的 FCF、CSM 與損失成分<small>（ch08-blocks）</small></div><ol class="xl-steps"><li>B10～B19 輸入群組 A 的公式，選取 B10:D19 按「向右填滿」（Ctrl＋R）。</li><li>群組 A：FCF 300，虧損 300；群組 B：FCF −150，CSM 150；群組 C：CSM 約 370.70。</li><li>把群組 C 的折現率改成 3%，看 CSM 怎麼變。</li></ol><div class="xl" data-sheet="ch08-blocks"></div></div>
+
+<h3>另一種切法：LRC 與 LIC</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>剩餘保障負債（LRC）</strong></th>
+<th><strong>已發生理賠負債（LIC）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>對應</td>
+<td>還沒提供的保障</td>
+<td>已發生、還沒付完的理賠</td>
+</tr>
+<tr>
+<td>組成</td>
+<td>與未來服務有關的 FCF＋CSM</td>
+<td>與過去服務有關的 FCF（無 CSM）</td>
+</tr>
+<tr>
+<td>例</td>
+<td>壽險未來 19 年的保障</td>
+<td>已住院、還沒申請或還沒核賠的醫療理賠</td>
+</tr>
+</tbody>
+</table></div>
+<h3>三種衡量模型</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>適用</th>
+<th>特色</th>
+<th>章節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>一般衡量模型（GMM）</strong>，又稱建構式（BBA）</td>
+<td>預設模型，長年期壽險、健康險</td>
+<td>BEL＋RA＋CSM；CSM 以鎖定利率計息</td>
+<td>第 11 章</td>
+</tr>
+<tr>
+<td><strong>保費分攤法（PAA）</strong></td>
+<td>保障期間一年以內，或結果與 GMM 相近</td>
+<td>類似未滿期保費</td>
+<td>第 12 章</td>
+</tr>
+<tr>
+<td><strong><span class="gl" tabindex="0" role="button" data-g="變動收費">變動收費</span>法（VFA）</strong></td>
+<td>具直接參與特性：分紅、投資型</td>
+<td>CSM 吸收標的資產變動中屬公司的部分</td>
+<td>第 13 章</td>
+</tr>
+</tbody>
+</table></div>
+<div class="box interview">
+<div class="bh"><span class="tag">面試這樣講</span><span class="bt">面試這樣講：BEL、RA、CSM 的關係</span></div>
+<p>負債等於 BEL 加 RA 加 CSM，前兩項合稱履約現金流量。BEL 和 RA 是算出來的：BEL 是機率加權、用現時利率折現的未來現金流，RA 是承擔非財務風險的補償；CSM 是餘額，讓初始認列時不產生利得，代表還沒賺到的利潤，隨服務提供逐期釋放。CSM 不能為負，算出來是負的就是虧損性合約，虧損當期認列。</p>
+</div>
+<p class="plain">即：負債＝FCF（BEL＋RA）＋CSM；CSM 是讓第一天零利得的餘額，FCF 為正時改記損失成分。</p></section><section class="sec" id="s8-8" data-label="8.8 練習"><h2><span class="num">8.8</span>練習</h2>
+<article class="q" id="q8-1">
+<div class="q-meta">
+<h4><a href="#q8-1">練習 8-1</a></h4><span class="q-title">是不是保險合約</span></div>
+<div class="q-text">
+<p>一張躉繳 200 萬的 6 年期商品：6 年後給付 212 萬；期間內死亡給付「已繳保費 × 102%」或「保單價值」取大者，第 1 年保單價值約 194 萬。這張合約有顯著保險風險嗎？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>第 1 年死亡時給付 \(\max(204,\,194)=204\) 萬，解約只能拿約 194 萬（扣解約費用後可能更少），死亡比不死多付約 10 萬，相對於解約金約 5%。差異約 5%，是否「顯著」由公司就所有具商業實質的情境判斷，這是需要仔細判斷的邊界案例。若判斷不顯著，就是投資合約，適用 IFRS 9。
+即：儲蓄型商品的死亡給付設計，直接決定它適用 IFRS 17 還是 IFRS 9。</p>
+</div>
+</article>
+<article class="q" id="q8-2">
+<div class="q-meta">
+<h4><a href="#q8-2">練習 8-2</a></h4><span class="q-title">分組</span></div>
+<div class="q-text">
+<p>一家公司 2026 年賣出：台幣終身壽險 A（預期獲利高）、台幣終身壽險 B（同商品，但部分高齡保單初始即虧損）、美元利變型壽險 C。2027 年又賣出同樣的 A。最少要分成幾個群組？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>組合：台幣終身壽險一個組合、美元利變型壽險一個組合（兩個）。
+2026 年台幣終身壽險至少兩群（獲利、虧損性）；美元利變型一群；2027 年台幣終身壽險至少一群。合計至少 4 個群組。2026 與 2027 年的保單不能合併。</p>
+</div>
+</article>
+<article class="q" id="q8-3">
+<div class="q-meta">
+<h4><a href="#q8-3">練習 8-3</a></h4><span class="q-title">初始認列</span></div>
+<div class="q-text">
+<p>三年期合約，期初收保費 1,500、付佣金 225，每年底預期理賠 450，折現率 4%，RA 180。求 FCF、CSM 或損失成分。</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>理賠現值 \(450\times(1.04^{-1}+1.04^{-2}+1.04^{-3})=450\times2.775091=1{,}248.79\)。
+流出現值 \(1{,}248.79+225=1{,}473.79\)；淨現值 \(1{,}473.79-1{,}500=-26.21\)；FCF \(=-26.21+180=153.79&gt;0\)。
+虧損性：CSM 為 0，第一天認列損失 153.79，損失成分 153.79。
+即：未來現金流量淨現值為負（看似賺錢），加上 RA 之後就變成虧損。</p>
+</div>
+</article>
+<div class="box sum">
+<div class="bh"><span class="tag">本節總結</span></div>
+<ul>
+<li>IFRS 17 解決利潤認列時點、折現率、資產負債尺規三個問題；台灣自 2026 年適用。</li>
+<li>保險合約＝移轉顯著保險風險；保險風險不顯著的儲蓄商品適用 IFRS 9。</li>
+<li>可區分的衍生工具、投資組成部分、勞務要拆分；不可區分的投資組成部分留下，但不算收入與費用。</li>
+<li>衡量單位是組合 × 獲利性 × 年度群組；認列取保障開始、保費到期、確認虧損三者最早。</li>
+<li>合約界限止於可以重新評估風險並重新訂價的時點。</li>
+<li>負債＝BEL＋RA＋CSM；CSM 是餘額，為負時改認列虧損與損失成分；模型有 GMM、PAA、VFA。</li>
+</ul>
+</div></section>
+<nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="ch07.html"><small>← 上一章</small>第 7 章　精算假設與敏感度</a><a class="next" href="ch09.html"><small>下一章 →</small>第 9 章　履約現金流量與折現率</a></nav></main>
+<footer class="site-foot"><span>IFRS 17 與 TW-ICS 精算實務｜課程筆記</span></footer>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/search.js?v=f3e3338a"></script>
+<script src="assets/glossary.js?v=9d6eaa44"></script>
+<script src="assets/site.js?v=484e1572"></script>
+</body></html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 5 章 保費：等價原則、淨保費與總保費｜IFRS 17 與 TW-ICS 精算實務</title>
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('notes:theme')||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css?v=ffd5af7f">
+<link rel="stylesheet" href="assets/ifrs.css?v=340f8653"><script>window.SHEETS={"ch05-gross": {"id": "ch05-gross", "title": "營業保費：把佣金、稅費、維持費都放進等價原則", "rows": 33, "cols": 10, "cells": {"A1": "預定利率 i", "B1": 0.02, "A2": "保額 S", "B2": 1000000, "A3": "稅費率（占營業保費）", "B3": 0.03, "A5": "保單年度 t", "B5": "q₄₀₊ₜ", "C5": "ₜp₄₀", "D5": "vᵗ", "E5": "佣金率", "F5": "費用（元）", "G5": "vᵗ·ₜp", "H5": "佣金率×vᵗ·ₜp", "I5": "費用現值", "J5": "死亡給付現值", "A6": 0, "A7": 1, "A8": 2, "A9": 3, "A10": 4, "A11": 5, "A12": 6, "A13": 7, "A14": 8, "A15": 9, "A16": 10, "A17": 11, "A18": 12, "A19": 13, "A20": 14, "A21": 15, "A22": 16, "A23": 17, "A24": 18, "A25": 19, "A26": 20, "B6": 0.00052722, "B7": 0.00056531, "B8": 0.00060813, "B9": 0.00065625, "B10": 0.00071033, "B11": 0.00077112, "B12": 0.00083944, "B13": 0.00091622, "B14": 0.00100252, "B15": 0.00109952, "B16": 0.00120853, "B17": 0.00133104, "B18": 0.00146873, "B19": 0.00162346, "B20": 0.00179736, "B21": 0.00199278, "B22": 0.00221239, "B23": 0.00245917, "B24": 0.00273648, "B25": 0.00304808, "C6": 1, "E6": 0.4, "E7": 0.03, "E8": 0.03, "E9": 0.03, "E10": 0.03, "E11": 0.03, "E12": 0.03, "E13": 0.03, "E14": 0.03, "E15": 0.03, "E16": 0.03, "E17": 0.03, "E18": 0.03, "E19": 0.03, "E20": 0.03, "E21": 0.03, "E22": 0.03, "E23": 0.03, "E24": 0.03, "E25": 0.03, "F6": 4000, "F7": 1000, "F8": 1000, "F9": 1000, "F10": 1000, "F11": 1000, "F12": 1000, "F13": 1000, "F14": 1000, "F15": 1000, "F16": 1000, "F17": 1000, "F18": 1000, "F19": 1000, "F20": 1000, "F21": 1000, "F22": 1000, "F23": 1000, "F24": 1000, "F25": 1000, "A28": "合計", "A29": "滿期金現值", "A30": "營業保費 G", "A31": "純保費（只看給付）", "A32": "附加保費占營業保費比例", "A33": "驗算：收入現值−支出現值"}, "targets": {"C7": "=C6*(1-B6)", "D6": "=1/(1+$B$1)^A6", "G6": "=C6*D6", "H6": "=E6*G6", "I6": "=F6*G6", "J6": "=$B$2*G6*B6/(1+$B$1)", "G28": "=SUM(G6:G25)", "H28": "=SUM(H6:H25)", "I28": "=SUM(I6:I25)", "J28": "=SUM(J6:J25)", "J29": "=B2*C26*D26", "D30": "=(J28+J29+I28)/(G28*(1-B3)-H28)", "D31": "=(J28+J29)/G28", "D32": "=1-D31/D30", "D33": "=D30*G28-(J28+J29+I28+D30*H28+D30*B3*G28)", "C8": "=C7*(1-B7)", "C9": "=C8*(1-B8)", "C10": "=C9*(1-B9)", "C11": "=C10*(1-B10)", "C12": "=C11*(1-B11)", "C13": "=C12*(1-B12)", "C14": "=C13*(1-B13)", "C15": "=C14*(1-B14)", "C16": "=C15*(1-B15)", "C17": "=C16*(1-B16)", "C18": "=C17*(1-B17)", "C19": "=C18*(1-B18)", "C20": "=C19*(1-B19)", "C21": "=C20*(1-B20)", "C22": "=C21*(1-B21)", "C23": "=C22*(1-B22)", "C24": "=C23*(1-B23)", "C25": "=C24*(1-B24)", "C26": "=C25*(1-B25)", "D7": "=1/(1+$B$1)^A7", "D8": "=1/(1+$B$1)^A8", "D9": "=1/(1+$B$1)^A9", "D10": "=1/(1+$B$1)^A10", "D11": "=1/(1+$B$1)^A11", "D12": "=1/(1+$B$1)^A12", "D13": "=1/(1+$B$1)^A13", "D14": "=1/(1+$B$1)^A14", "D15": "=1/(1+$B$1)^A15", "D16": "=1/(1+$B$1)^A16", "D17": "=1/(1+$B$1)^A17", "D18": "=1/(1+$B$1)^A18", "D19": "=1/(1+$B$1)^A19", "D20": "=1/(1+$B$1)^A20", "D21": "=1/(1+$B$1)^A21", "D22": "=1/(1+$B$1)^A22", "D23": "=1/(1+$B$1)^A23", "D24": "=1/(1+$B$1)^A24", "D25": "=1/(1+$B$1)^A25", "D26": "=1/(1+$B$1)^A26", "G7": "=C7*D7", "G8": "=C8*D8", "G9": "=C9*D9", "G10": "=C10*D10", "G11": "=C11*D11", "G12": "=C12*D12", "G13": "=C13*D13", "G14": "=C14*D14", "G15": "=C15*D15", "G16": "=C16*D16", "G17": "=C17*D17", "G18": "=C18*D18", "G19": "=C19*D19", "G20": "=C20*D20", "G21": "=C21*D21", "G22": "=C22*D22", "G23": "=C23*D23", "G24": "=C24*D24", "G25": "=C25*D25", "H7": "=E7*G7", "H8": "=E8*G8", "H9": "=E9*G9", "H10": "=E10*G10", "H11": "=E11*G11", "H12": "=E12*G12", "H13": "=E13*G13", "H14": "=E14*G14", "H15": "=E15*G15", "H16": "=E16*G16", "H17": "=E17*G17", "H18": "=E18*G18", "H19": "=E19*G19", "H20": "=E20*G20", "H21": "=E21*G21", "H22": "=E22*G22", "H23": "=E23*G23", "H24": "=E24*G24", "H25": "=E25*G25", "I7": "=F7*G7", "I8": "=F8*G8", "I9": "=F9*G9", "I10": "=F10*G10", "I11": "=F11*G11", "I12": "=F12*G12", "I13": "=F13*G13", "I14": "=F14*G14", "I15": "=F15*G15", "I16": "=F16*G16", "I17": "=F17*G17", "I18": "=F18*G18", "I19": "=F19*G19", "I20": "=F20*G20", "I21": "=F21*G21", "I22": "=F22*G22", "I23": "=F23*G23", "I24": "=F24*G24", "I25": "=F25*G25", "J7": "=$B$2*G7*B7/(1+$B$1)", "J8": "=$B$2*G8*B8/(1+$B$1)", "J9": "=$B$2*G9*B9/(1+$B$1)", "J10": "=$B$2*G10*B10/(1+$B$1)", "J11": "=$B$2*G11*B11/(1+$B$1)", "J12": "=$B$2*G12*B12/(1+$B$1)", "J13": "=$B$2*G13*B13/(1+$B$1)", "J14": "=$B$2*G14*B14/(1+$B$1)", "J15": "=$B$2*G15*B15/(1+$B$1)", "J16": "=$B$2*G16*B16/(1+$B$1)", "J17": "=$B$2*G17*B17/(1+$B$1)", "J18": "=$B$2*G18*B18/(1+$B$1)", "J19": "=$B$2*G19*B19/(1+$B$1)", "J20": "=$B$2*G20*B20/(1+$B$1)", "J21": "=$B$2*G21*B21/(1+$B$1)", "J22": "=$B$2*G22*B22/(1+$B$1)", "J23": "=$B$2*G23*B23/(1+$B$1)", "J24": "=$B$2*G24*B24/(1+$B$1)", "J25": "=$B$2*G25*B25/(1+$B$1)"}, "fmt": {"B1": "0.00%", "B2": "#,##0", "B3": "0.0%", "B6:B25": "0.00000000", "C6:C26": "0.000000", "D6:D26": "0.000000", "E6:E25": "0%", "F6:F25": "#,##0", "G6:G28": "0.000000", "H6:H28": "0.000000", "I6:I28": "#,##0.00", "J6:J29": "#,##0.00", "D30:D31": "#,##0.00", "D32": "0.00%", "D33": "#,##0.000000"}, "style": {"A5:J5": "head", "A28:A33": "bold"}, "widths": {"A": 230, "B": 100, "C": 95, "D": 110, "E": 80, "F": 90, "G": 100, "H": 110, "I": 110, "J": 130}, "hints": {"G6": "活到年初才繳費：vᵗ·ₜp₄₀。", "H6": "每一年的佣金是「佣金率 × 營業保費」，先算每 1 元營業保費的佣金現值。", "I6": "費用是固定金額，乘上 vᵗ·ₜp 就是現值。", "J6": "死亡給付在年底：S·vᵗ⁺¹·ₜp·q＝$B$2*G6*B6/(1+$B$1)。", "J29": "滿期金 S·v²⁰·₂₀p₄₀。", "D30": "G·ä＝給付現值＋費用現值＋G·佣金現值＋稅費率·G·ä，移項解 G。", "D33": "把 G 代回去，收入現值減支出現值應該是 0。"}, "xlsx": "xlsx/ch05-gross.xlsx"}, "ch05-loss": {"id": "ch05-loss", "title": "20 年期生死合險的損失變數：分布、期望值、變異數", "rows": 32, "cols": 9, "cells": {"A1": "預定利率 i", "B1": 0.02, "A2": "年繳純保費 P（每 1 元保額）", "A4": "K（整數餘命）", "B4": "q₄₀₊ₖ", "C4": "ₖp₄₀", "D4": "Pr(K＝k)", "E4": "給付時點 T", "F4": "vᵀ", "G4": "ä_T（繳費現值）", "H4": "損失 L", "I4": "L>0 的機率", "A5": 0, "A6": 1, "A7": 2, "A8": 3, "A9": 4, "A10": 5, "A11": 6, "A12": 7, "A13": 8, "A14": 9, "A15": 10, "A16": 11, "A17": 12, "A18": 13, "A19": 14, "A20": 15, "A21": 16, "A22": 17, "A23": 18, "A24": 19, "A25": "20 以上（滿期）", "B5": 0.00052722, "B6": 0.00056531, "B7": 0.00060813, "B8": 0.00065625, "B9": 0.00071033, "B10": 0.00077112, "B11": 0.00083944, "B12": 0.00091622, "B13": 0.00100252, "B14": 0.00109952, "B15": 0.00120853, "B16": 0.00133104, "B17": 0.00146873, "B18": 0.00162346, "B19": 0.00179736, "B20": 0.00199278, "B21": 0.00221239, "B22": 0.00245917, "B23": 0.00273648, "B24": 0.00304808, "C5": 1, "E5": 1, "E6": 2, "E7": 3, "E8": 4, "E9": 5, "E10": 6, "E11": 7, "E12": 8, "E13": 9, "E14": 10, "E15": 11, "E16": 12, "E17": 13, "E18": 14, "E19": 15, "E20": 16, "E21": 17, "E22": 18, "E23": 19, "E24": 20, "E25": 20, "A27": "E[L]", "A28": "E[L²]", "A29": "Var(L)", "A30": "SD(L)", "A31": "Pr(L>0)", "A32": "機率合計（應為 1）"}, "targets": {"B2": "=SUMPRODUCT(D5:D25,F5:F25)/SUMPRODUCT(D5:D25,G5:G25)", "C6": "=C5*(1-B5)", "D5": "=C5*B5", "D25": "=C25", "F5": "=1/(1+$B$1)^E5", "G5": "=(1-F5)/($B$1/(1+$B$1))", "H5": "=F5-$B$2*G5", "I5": "=IF(H5>0,D5,0)", "D27": "=SUMPRODUCT(D5:D25,H5:H25)", "D28": "=SUMPRODUCT(D5:D25,H5:H25,H5:H25)", "D29": "=D28-D27^2", "D30": "=SQRT(D29)", "D31": "=SUM(I5:I25)", "D32": "=SUM(D5:D25)", "C7": "=C6*(1-B6)", "C8": "=C7*(1-B7)", "C9": "=C8*(1-B8)", "C10": "=C9*(1-B9)", "C11": "=C10*(1-B10)", "C12": "=C11*(1-B11)", "C13": "=C12*(1-B12)", "C14": "=C13*(1-B13)", "C15": "=C14*(1-B14)", "C16": "=C15*(1-B15)", "C17": "=C16*(1-B16)", "C18": "=C17*(1-B17)", "C19": "=C18*(1-B18)", "C20": "=C19*(1-B19)", "C21": "=C20*(1-B20)", "C22": "=C21*(1-B21)", "C23": "=C22*(1-B22)", "C24": "=C23*(1-B23)", "C25": "=C24*(1-B24)", "D6": "=C6*B6", "D7": "=C7*B7", "D8": "=C8*B8", "D9": "=C9*B9", "D10": "=C10*B10", "D11": "=C11*B11", "D12": "=C12*B12", "D13": "=C13*B13", "D14": "=C14*B14", "D15": "=C15*B15", "D16": "=C16*B16", "D17": "=C17*B17", "D18": "=C18*B18", "D19": "=C19*B19", "D20": "=C20*B20", "D21": "=C21*B21", "D22": "=C22*B22", "D23": "=C23*B23", "D24": "=C24*B24", "F6": "=1/(1+$B$1)^E6", "F7": "=1/(1+$B$1)^E7", "F8": "=1/(1+$B$1)^E8", "F9": "=1/(1+$B$1)^E9", "F10": "=1/(1+$B$1)^E10", "F11": "=1/(1+$B$1)^E11", "F12": "=1/(1+$B$1)^E12", "F13": "=1/(1+$B$1)^E13", "F14": "=1/(1+$B$1)^E14", "F15": "=1/(1+$B$1)^E15", "F16": "=1/(1+$B$1)^E16", "F17": "=1/(1+$B$1)^E17", "F18": "=1/(1+$B$1)^E18", "F19": "=1/(1+$B$1)^E19", "F20": "=1/(1+$B$1)^E20", "F21": "=1/(1+$B$1)^E21", "F22": "=1/(1+$B$1)^E22", "F23": "=1/(1+$B$1)^E23", "F24": "=1/(1+$B$1)^E24", "F25": "=1/(1+$B$1)^E25", "G6": "=(1-F6)/($B$1/(1+$B$1))", "G7": "=(1-F7)/($B$1/(1+$B$1))", "G8": "=(1-F8)/($B$1/(1+$B$1))", "G9": "=(1-F9)/($B$1/(1+$B$1))", "G10": "=(1-F10)/($B$1/(1+$B$1))", "G11": "=(1-F11)/($B$1/(1+$B$1))", "G12": "=(1-F12)/($B$1/(1+$B$1))", "G13": "=(1-F13)/($B$1/(1+$B$1))", "G14": "=(1-F14)/($B$1/(1+$B$1))", "G15": "=(1-F15)/($B$1/(1+$B$1))", "G16": "=(1-F16)/($B$1/(1+$B$1))", "G17": "=(1-F17)/($B$1/(1+$B$1))", "G18": "=(1-F18)/($B$1/(1+$B$1))", "G19": "=(1-F19)/($B$1/(1+$B$1))", "G20": "=(1-F20)/($B$1/(1+$B$1))", "G21": "=(1-F21)/($B$1/(1+$B$1))", "G22": "=(1-F22)/($B$1/(1+$B$1))", "G23": "=(1-F23)/($B$1/(1+$B$1))", "G24": "=(1-F24)/($B$1/(1+$B$1))", "G25": "=(1-F25)/($B$1/(1+$B$1))", "H6": "=F6-$B$2*G6", "H7": "=F7-$B$2*G7", "H8": "=F8-$B$2*G8", "H9": "=F9-$B$2*G9", "H10": "=F10-$B$2*G10", "H11": "=F11-$B$2*G11", "H12": "=F12-$B$2*G12", "H13": "=F13-$B$2*G13", "H14": "=F14-$B$2*G14", "H15": "=F15-$B$2*G15", "H16": "=F16-$B$2*G16", "H17": "=F17-$B$2*G17", "H18": "=F18-$B$2*G18", "H19": "=F19-$B$2*G19", "H20": "=F20-$B$2*G20", "H21": "=F21-$B$2*G21", "H22": "=F22-$B$2*G22", "H23": "=F23-$B$2*G23", "H24": "=F24-$B$2*G24", "H25": "=F25-$B$2*G25", "I6": "=IF(H6>0,D6,0)", "I7": "=IF(H7>0,D7,0)", "I8": "=IF(H8>0,D8,0)", "I9": "=IF(H9>0,D9,0)", "I10": "=IF(H10>0,D10,0)", "I11": "=IF(H11>0,D11,0)", "I12": "=IF(H12>0,D12,0)", "I13": "=IF(H13>0,D13,0)", "I14": "=IF(H14>0,D14,0)", "I15": "=IF(H15>0,D15,0)", "I16": "=IF(H16>0,D16,0)", "I17": "=IF(H17>0,D17,0)", "I18": "=IF(H18>0,D18,0)", "I19": "=IF(H19>0,D19,0)", "I20": "=IF(H20>0,D20,0)", "I21": "=IF(H21>0,D21,0)", "I22": "=IF(H22>0,D22,0)", "I23": "=IF(H23>0,D23,0)", "I24": "=IF(H24>0,D24,0)", "I25": "=IF(H25>0,D25,0)"}, "fmt": {"B1": "0.00%", "B2": "0.00000000", "B5:B24": "0.00000000", "C5:C25": "0.000000", "D5:D25": "0.00000000", "F5:F25": "0.000000", "G5:G25": "0.000000", "H5:H25": "0.000000", "I5:I25": "0.00000000", "D27:D29": "0.00000000", "D30:D32": "0.000000"}, "style": {"A4:I4": "head", "A27:A32": "bold"}, "widths": {"A": 200, "B": 105, "C": 100, "D": 110, "E": 80, "F": 100, "G": 100, "H": 110, "I": 110}, "hints": {"B2": "P＝E[vᵀ]／E[ä_T]：先把 D、F、G 欄做好再回來填。", "C6": "ₖ₊₁p₄₀＝ₖp₄₀ ×（1−q₄₀₊ₖ）。", "D5": "在第 k＋1 年內死亡：ₖp₄₀·q₄₀₊ₖ。最後一列（活過 20 年）的機率是 ₂₀p₄₀，直接等於 C25。", "F5": "給付時點是 T＝min(K＋1, 20)，已經放在 E 欄。", "G5": "繳了 T 次保費：ä_T＝(1−vᵀ)／d。", "H5": "L＝vᵀ−P·ä_T：保險公司付出的現值減掉收到的保費現值。", "I5": "用 IF 把 L>0 的那幾列機率挑出來。", "D28": "SUMPRODUCT 可以放三個範圍：機率 × L × L。"}, "xlsx": "xlsx/ch05-loss.xlsx"}};</script><script defer src="assets/sheet.js?v=60230a3a"></script><script defer src="assets/ifrs.js?v=674d7edf"></script>
+</head><body data-page="ch05" data-mode="course" data-course="ifrs17" data-key="ifrs17">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="topbar"><a class="brand" href="index.html" aria-label="IFRS 17 與 TW-ICS 精算實務｜課程筆記首頁"><span>IFRS 17 與 TW-ICS 精算實務</span><span class="sub">｜課程筆記</span></a>
+<div class="pickers"><label for="unitSelect">選擇單元</label><select id="unitSelect" aria-label="選擇單元"><option value="index.html">首頁：課程介紹與使用說明</option><option value="exam.html">工具：測驗模式</option><option value="notes.html">工具：我的重點與筆記</option><option value="ch01.html">第 1 章　利率與現金流折現</option><option value="ch02.html">第 2 章　債券、殖利率曲線與利率風險</option><option value="ch03.html">第 3 章　存活模型與生命表</option><option value="ch04.html">第 4 章　壽險與年金的精算現值</option><option value="ch05.html" selected>第 5 章　保費：等價原則、淨保費與總保費</option><option value="ch06.html">第 6 章　責任準備金</option><option value="ch07.html">第 7 章　精算假設與敏感度</option><option value="ch08.html">第 8 章　IFRS 17 架構</option><option value="ch09.html">第 9 章　履約現金流量與折現率</option><option value="ch10.html">第 10 章　風險調整</option><option value="ch11.html">第 11 章　CSM 與一般衡量模型</option><option value="ch12.html">第 12 章　保費分攤法 PAA</option><option value="ch13.html">第 13 章　變動收費法 VFA</option><option value="ch14.html">第 14 章　再保險、OCI 選擇權、財報表達與過渡</option><option value="ch15.html">第 15 章　各類保險商品的 IFRS 17 評價實作</option><option value="ch16.html">第 16 章　TW-ICS 資本適足制度</option><option value="ch17.html">第 17 章　資產負債管理與台灣壽險業的利率、匯率問題</option><option value="ch18.html">第 18 章　接軌實務與 2026 現況</option><option value="ch19.html">第 19 章　題庫、面試與英文速查</option></select></div></header>
+<main class="wrap" id="main"><nav class="crumbs" aria-label="目前位置"><a href="index.html">首頁</a><span class="sep">›</span><span>課程筆記</span><span class="sep">›</span><span>第 5 章</span></nav><header class="ch-head"><p class=eyebrow>第 5 章</p><h1>保費：等價原則、淨保費與總保費</h1><p class="ch-meta"><span>6 節</span><span>2 個 Excel 練習</span><span>4 題練習</span><span>閱讀約 16 分鐘</span></p><details class="ch-toc"><summary>本章目錄（6 節）</summary><ol><li><a href="#s5-1"><span>5.1</span>等價原則</a></li><li><a href="#s5-2"><span>5.2</span>損失有多大：變異數與百分位保費</a></li><li><a href="#s5-3"><span>5.3</span>營業保費：把費用放進來</a></li><li><a href="#s5-4"><span>5.4</span>分期繳費</a></li><li><a href="#s5-5"><span>5.5</span>從定價到 IFRS 17：利潤藏在哪裡</a></li><li><a href="#s5-6"><span>5.6</span>練習</a></li></ol></details></header>
+<p class="pdf-dl"><a href="pdf/第05章_保費：等價原則、淨保費與總保費.pdf" download>下載本單元 PDF</a></p><div class="ch-intro"><p><a href="ch04.html">第 4 章</a>算出保險公司「將來要付多少」的<span class="gl" tabindex="0" role="button" data-g="現值">現值</span>。這一章反過來問：保戶每年要繳多少，才付得起？答案分兩層。<strong>純保費（net premium）</strong>只對應給付；<strong>營業保費（gross premium）</strong>再加上佣金、稅費、管理費與利潤，是保戶真正繳的錢。最後用同一張表換成「現時假設」重算一次，你會看到定價時藏在保費裡的利潤，就是 IFRS 17 <span class="gl" tabindex="0" role="button" data-g="合約服務邊際">合約服務邊際</span>（CSM）的來源。</p></div><section class="sec" id="s5-1" data-label="5.1 等價原則"><h2><span class="num">5.1</span>等價原則</h2>
+<h3>例子：20 年期生死合險</h3>
+<p>40 歲、保額 1,000,000、20 年期生死合險，每年初繳費、繳 20 年。<a href="ch04.html">第 4 章</a>已經算出（\(i=2\%\)）：</p>
+<ul>
+<li>給付現值：\(1{,}000{,}000\times A_{40:\overline{20}\vert}=675{,}624.43\)</li>
+<li>每年繳 1 元的繳費現值：\(\ddot{a}_{40:\overline{20}\vert}=16.543154\)</li>
+</ul>
+<p>要讓兩邊相等，每年繳 \(675{,}624.43/16.543154=40{,}840.12\)。</p>
+<h3>一般化：損失變數</h3>
+<p>把保險公司在這張保單上的<strong>損失（loss）</strong>寫成隨機變數：</p>
+<p>\[L=\underbrace{Z}_{\text{給付現值}}-P\cdot\underbrace{Y}_{\text{繳費年金現值}}\]</p>
+<p><strong><span class="gl" tabindex="0" role="button" data-g="等價原則">等價原則</span>（equivalence principle）</strong>要求 \(E[L]=0\)，也就是</p>
+<p>\[P=\frac{E[Z]}{E[Y]}=\frac{\text{給付的精算現值}}{\text{每年繳 1 元的精算現值}}\]</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>商品（每 1 元保額）</th>
+<th>年繳純保費</th>
+<th>數值（\(x=40\)，\(i=2\%\)）</th>
+<th>保額 1,000,000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 年定期壽險</td>
+<td>\(P^1_{40:\overline{20}\vert}=A^1_{40:\overline{20}\vert}/\ddot{a}_{40:\overline{20}\vert}\)</td>
+<td class="n">0.0012677</td>
+<td class="n">1,267.73</td>
+</tr>
+<tr>
+<td>終身壽險、終身繳</td>
+<td>\(P_{40}=A_{40}/\ddot{a}_{40}\)</td>
+<td class="n">0.0134077</td>
+<td class="n">13,407.71</td>
+</tr>
+<tr>
+<td>終身壽險、20 年限期繳</td>
+<td>\({}_{20}P_{40}=A_{40}/\ddot{a}_{40:\overline{20}\vert}\)</td>
+<td class="n">0.0245481</td>
+<td class="n">24,548.09</td>
+</tr>
+<tr>
+<td>20 年生死合險</td>
+<td>\(P_{40:\overline{20}\vert}=A_{40:\overline{20}\vert}/\ddot{a}_{40:\overline{20}\vert}\)</td>
+<td class="n">0.0408401</td>
+<td class="n">40,840.12</td>
+</tr>
+</tbody>
+</table></div>
+<p>限期繳費的商品，給付相同、繳費期間縮短，所以每年保費提高。課堂上稱為 \(h\) 年限期繳費終身壽險（\(h\)-pay whole life）。</p>
+<div class="box derive">
+<div class="bh"><span class="tag">推導</span><span class="bt">終身壽險的保費只需要<span class="gl" tabindex="0" role="button" data-g="年金">年金</span></span></div>
+<p>由<a href="ch04.html">第 4 章</a> \(A_x=1-d\,\ddot{a}_x\)：</p>
+<p>\[P_x=\frac{A_x}{\ddot{a}_x}=\frac{1-d\,\ddot{a}_x}{\ddot{a}_x}=\frac{1}{\ddot{a}_x}-d\]</p>
+<p>生死合險同理：\(P_{x:\overline{n}\vert}=\dfrac{1}{\ddot{a}_{x:\overline{n}\vert}}-d\)。只要知道年金值，就能直接算保費。例：\(1/16.543154-0.019608=0.040840\)。</p>
+</div>
+<p class="plain">即：純保費＝給付<span class="gl" tabindex="0" role="button" data-g="精算現值">精算現值</span> ÷ 繳費年金精算現值；等價原則就是讓損失的期望值為 0。</p></section><section class="sec" id="s5-2" data-label="5.2 損失有多大：變異數與百分位保費"><h2><span class="num">5.2</span>損失有多大：變異數與百分位保費</h2>
+<h3>損失的變異數</h3>
+<p>終身壽險與生死合險的給付時點 \(T\) 也是繳費結束的時點，所以 \(L\) 可以只用 \(v^T\) 表示：</p>
+<p>\[L=v^T-P\cdot\frac{1-v^T}{d}=v^T\Big(1+\frac{P}{d}\Big)-\frac{P}{d}\]</p>
+<p>\(P/d\) 是常數，所以</p>
+<p>\[\text{Var}(L)=\Big(1+\frac{P}{d}\Big)^2\big({}^2A-A^2\big)\]</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>\(\text{Var}(Z)\)</th>
+<th>\(\text{Var}(L)\)</th>
+<th>SD$(L)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>終身壽險（40 歲）</td>
+<td class="n">0.009897</td>
+<td class="n">0.028059</td>
+<td class="n">0.1675</td>
+</tr>
+<tr>
+<td>20 年生死合險</td>
+<td class="n">0.000447</td>
+<td class="n">0.004247</td>
+<td class="n">0.0652</td>
+</tr>
+</tbody>
+</table></div>
+<p>\(\text{Var}(L)\) 比 \(\text{Var}(Z)\) 大：早死的人不但讓公司提早給付，還少繳了很多年保費，兩個效果同方向。</p>
+<h3>誰讓公司虧錢</h3>
+<p>20 年生死合險在純保費下，\(L&gt;0\) 的情況是被保險人在前 19 年內死亡，機率只有 2.42%；其他 97.58% 的情況公司都有盈餘（活到滿期，或在第 20 年才死亡）。平均起來剛好打平。</p>
+<div class="xl-block" id="xl-ch05-loss"><div class="xl-head">Excel 練習　20 年期生死合險的損失變數：分布、期望值、變異數<small>（ch05-loss）</small></div><ol class="xl-steps"><li>C6 向下填滿到 C25；D5 輸入 <code>=C5*B5</code> 填到 D24，D25 輸入 <code>=C25</code>。</li><li>F5、G5 算給付現值與保費年金，向下填滿到第 25 列。</li><li>B2 用 <code>=SUMPRODUCT(D5:D25,F5:F25)/SUMPRODUCT(D5:D25,G5:G25)</code> 算出純保費（0.04084012）。</li><li>H 欄算每一種結果的損失，I 欄挑出虧損的機率；D27 應為 0，D30 約 0.065170，D31 約 2.42%。</li></ol><div class="xl" data-sheet="ch05-loss"></div></div>
+
+<h3>百分位保費</h3>
+<p>如果只賣一張保單，要讓虧損機率不超過 5%，保費要多少？以 40 歲終身壽險為例：\(L\) 隨 \(K\) 遞減，所以「\(L&gt;0\)」等於「\(K\) 小於某個門檻」。查<a href="ch03.html">第 3 章</a>的表，\({}_{25}p_{40}=0.9521\ge0.95\)，\({}_{26}p_{40}=0.9465&lt;0.95\)，因此讓 \(K=25\)（第 26 年內死亡）時剛好打平：</p>
+<p>\[P_{95\%}=\frac{v^{26}}{\ddot{a}_{\overline{26}\vert}}=0.029117\]</p>
+<p>是等價原則保費 0.013408 的 2.17 倍。單張保單的風險很難靠保費消化，保險要靠大量保單分散（<a href="ch04.html">第 4 章</a> <a href="ch04.html#s4-3">4.3 節</a>），這也是為什麼 IFRS 17 的<span class="gl" tabindex="0" role="button" data-g="風險調整">風險調整</span>是在<strong>組合</strong>層級衡量。</p>
+<p class="plain">即：\(\text{Var}(L)=(1+P/d)^2({}^2A-A^2)\)；單一保單的百分位保費很貴，風險要靠組合分散。</p></section><section class="sec" id="s5-3" data-label="5.3 營業保費：把費用放進來"><h2><span class="num">5.3</span>營業保費：把費用放進來</h2>
+<h3>費用的種類</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>類別</th>
+<th>內容</th>
+<th>常見的寫法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>新契約費用（acquisition expense）</strong></td>
+<td>首年佣金、體檢、核保、發單</td>
+<td>首年保費的一定比例，加每張固定金額</td>
+</tr>
+<tr>
+<td><strong>續年佣金（renewal commission）</strong></td>
+<td>第 2 年起的佣金</td>
+<td>保費的一定比例</td>
+</tr>
+<tr>
+<td><strong>維持費用（maintenance expense）</strong></td>
+<td>保單管理、資訊系統、客服</td>
+<td>每張每年固定金額，或保額的一定比例</td>
+</tr>
+<tr>
+<td><strong>收費費用與稅捐（collection, tax）</strong></td>
+<td>收費成本、營業稅等</td>
+<td>保費的一定比例</td>
+</tr>
+</tbody>
+</table></div>
+<h3>等價原則照用</h3>
+<p>營業保費 \(G\) 讓「保費收入現值＝給付現值＋費用現值」：</p>
+<p>\[G\,\ddot{a}=S\cdot A+\text{費用現值}(G)\]</p>
+<p>費用裡有一部分跟 \(G\) 成比例（佣金、稅費），所以要移項解 \(G\)。</p>
+<div class="box derive">
+<div class="bh"><span class="tag">推導</span><span class="bt">課堂公式：費用每年相同時</span></div>
+<p>設每 1 元保額每年的新契約費用分攤為 \(\alpha\)、維持費用為 \(\beta\)，收費費用為營業保費的 \(\gamma\)：</p>
+<p>\[\begin{gathered}P'\,\ddot{a}=A+(\alpha+\beta)\,\ddot{a}+\gamma\,P'\,\ddot{a}\\\Rightarrow\ P'=\frac{P+\alpha+\beta}{1-\gamma}\end{gathered}\]</p>
+<p>\(P=A/\ddot{a}\) 是純保費。這就是講義上「營業保費＝（純保費＋附加費用）÷（1−收費比例）」的來源。</p>
+</div>
+<h3>例子：佣金集中在第一年</h3>
+<p>同一張 20 年生死合險，費用假設：</p>
+<ul>
+<li>佣金：首年為營業保費的 40%，續年 3%</li>
+<li>稅費：每年營業保費的 3%</li>
+<li>費用：首年 4,000 元（含發單 3,000），之後每年 1,000 元</li>
+</ul>
+<p>\[\begin{aligned}G\,\ddot{a}=\;&amp;S\,A+\big[3{,}000+1{,}000\,\ddot{a}\big]\\&amp;+G\big[0.40+0.03(\ddot{a}-1)\big]+0.03\,G\,\ddot{a}\end{aligned}\]</p>
+<p>\[\begin{aligned}G&amp;=\frac{S\,A+3{,}000+1{,}000\,\ddot{a}}{0.94\,\ddot{a}-0.37}\\&amp;=\frac{675{,}624.43+3{,}000+16{,}543.15}{0.94\times16.543154-0.37}=45{,}793.26\end{aligned}\]</p>
+<p>附加保費占營業保費 10.82%。</p>
+<div class="xl-block" id="xl-ch05-gross"><div class="xl-head">Excel 練習　營業保費：把佣金、稅費、維持費都放進等價原則<small>（ch05-gross）</small></div><ol class="xl-steps"><li>C7、D6 建出存活機率與折現因子（C26、D26 是第 20 年底）。</li><li>G～J 欄各輸入第 6 列的公式，向下填滿到第 25 列；第 28 列加總。</li><li>J29 算滿期金現值，D30 用等價原則解出營業保費（約 45,793.26），D31 純保費約 40,840.12。</li><li>D33 驗算應為 0。改佣金率或費用，看營業保費怎麼變。</li></ol><div class="xl" data-sheet="ch05-gross"></div></div>
+
+<div class="box key">
+<div class="bh"><span class="tag">重點</span><span class="bt">首年虧損（new business strain）</span></div>
+<p>第一年收到 45,793，付出佣金 18,317、稅費 1,374、費用 4,000，還要提存準備金。賣得越多，第一年帳面越難看。這個問題在法定準備金下用<strong>修正制準備金（Zillmer）</strong>緩和（<a href="ch06.html">第 6 章</a>）；在 IFRS 17 下，<strong>取得現金流量（insurance acquisition cash flows）</strong>直接納入<span class="gl" tabindex="0" role="button" data-g="履約現金流量">履約現金流量</span>，攤進 CSM 隨服務期間認列（<a href="ch11.html">第 11 章</a>），不再一次衝擊損益。</p>
+</div>
+<p class="plain">即：營業保費仍用等價原則，只是把與保費成比例的費用移到左邊；佣金集中在首年，造成新契約的首年虧損。</p></section><section class="sec" id="s5-4" data-label="5.4 分期繳費"><h2><span class="num">5.4</span>分期繳費</h2>
+<p>保費按月繳時，每月繳 \(G^{(12)}/12\)。用<a href="ch04.html">第 4 章</a>的月繳年金：</p>
+<p>\[\begin{gathered}G^{(12)}\,\ddot{a}^{(12)}_{x:\overline{n}\vert}=G\,\ddot{a}_{x:\overline{n}\vert}\\\Rightarrow\ \frac{G^{(12)}}{G}=\frac{\ddot{a}_{40:\overline{20}\vert}}{\ddot{a}^{(12)}_{40:\overline{20}\vert}}=\frac{16.5432}{16.3843}=1.0097\end{gathered}\]</p>
+<p>純粹從利息與死亡來看，月繳一年的總額只比年繳多約 1%。台灣壽險公司費率表常見的係數是半年繳 0.52、季繳 0.262、月繳 0.088，換算一年總額分別是年繳的 1.04、1.048、1.056 倍，高出的部分反映收費成本，以及分期繳的保戶較容易中途停繳。</p>
+<p class="plain">即：月繳保費的精算差異來自利息與死亡，實務係數再加上收費成本與停繳風險。</p></section><section class="sec" id="s5-5" data-label="5.5 從定價到 IFRS 17：利潤藏在哪裡"><h2><span class="num">5.5</span>從定價到 IFRS 17：利潤藏在哪裡</h2>
+<h3>用現時假設重算</h3>
+<p><a href="#s5-3">5.3 節</a>的營業保費是用定價假設算的：死亡率用表定的 100%、利率 2%。在這組假設下，未來現金流現值剛好是 0。現在改用公司的經驗：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情境</th>
+<th>死亡率</th>
+<th>折現率</th>
+<th>未來現金流淨現值（保費 − 給付 − 費用）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定價假設</td>
+<td>表定 100%</td>
+<td class="n">2.0%</td>
+<td class="n">0</td>
+</tr>
+<tr>
+<td>最佳估計</td>
+<td>表定 85%（第 3 章 <span class="gl" tabindex="0" role="button" data-g="實際對預期比率">A/E</span>）</td>
+<td class="n">2.0%</td>
+<td class="n">1,244</td>
+</tr>
+<tr>
+<td>最佳估計、利率較高</td>
+<td>表定 85%</td>
+<td class="n">2.5%</td>
+<td class="n">34,473</td>
+</tr>
+<tr>
+<td>最佳估計、利率較低</td>
+<td>表定 85%</td>
+<td class="n">1.5%</td>
+<td class="n">−36,717</td>
+</tr>
+</tbody>
+</table></div>
+<h3>這三個數字在 IFRS 17 代表什麼</h3>
+<ul>
+<li>淨現值為正：保險公司預期會賺錢。IFRS 17 不讓這筆錢在第一天認列，而是放進<strong>合約服務邊際（contractual service margin，CSM）</strong>，在 20 年保障期間逐年釋放。</li>
+<li>淨現值為負：合約一開始就預期虧損，叫<strong><span class="gl" tabindex="0" role="button" data-g="虧損性合約">虧損性合約</span>（onerous contract）</strong>，虧損要在第一天全部認列（<a href="ch11.html">第 11 章</a>）。</li>
+<li>生死合險的結果對利率非常敏感：折現率差 0.5%，淨現值就差三萬多。這張保單的給付大部分是 20 年後的滿期金，<span class="gl" tabindex="0" role="button" data-g="存續期間">存續期間</span>長，這正是台灣壽險業面對的主要風險。</li>
+</ul>
+<div class="box tw">
+<div class="bh"><span class="tag">台灣實務</span><span class="bt">台灣的利差損</span></div>
+<p>1990 年代台灣壽險業賣出大量預定利率 6% 以上的保單。之後市場利率長期下降，投資收益不足以支應保證的預定利率，形成<strong>利差損（negative spread）</strong>。在舊制下這些保單的準備金用當初的利率計算，問題不會一次顯現；在 IFRS 17 與 <span class="gl" tabindex="0" role="button" data-g="TW-ICS">TW-ICS</span> 下負債改用現時利率衡量，缺口直接反映在淨值與資本上。TW-ICS 的淨值過渡措施就是針對預定利率 4% 以上的台幣保單（<a href="ch16.html">第 16 章</a>）。</p>
+</div>
+<div class="box interview">
+<div class="bh"><span class="tag">面試這樣講</span><span class="bt">面試這樣講：保費、準備金和 CSM 的關係</span></div>
+<p>定價時用等價原則加上保守假設與利潤率決定保費。IFRS 17 在合約開始時，用現時的最佳估計重新算未來現金流，再加風險調整；保費現值超過這兩者的部分就是 CSM，代表尚未賺到的利潤，隨服務提供逐期認列。如果算出來是負的，就是虧損性合約，虧損當期認列。</p>
+</div>
+<p class="plain">即：定價假設下現值為 0，換成現時假設後的淨現值就是預期利潤，IFRS 17 把它放進 CSM；為負則是虧損性合約。</p></section><section class="sec" id="s5-6" data-label="5.6 練習"><h2><span class="num">5.6</span>練習</h2>
+<article class="q" id="q5-1">
+<div class="q-meta">
+<h4><a href="#q5-1">練習 5-1</a></h4><span class="q-title">限期繳費</span></div>
+<div class="q-text">
+<p>已知 \(A_{40}=0.406103\)、\(\ddot{a}_{40:\overline{20}\vert}=16.543154\)、\(\ddot{a}_{40}=30.288758\)。比較終身繳與 20 年繳的終身壽險年繳純保費，並說明 20 年後兩張保單的差別。</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>終身繳：\(0.406103/30.288758=0.013408\)；20 年繳：\(0.406103/16.543154=0.024548\)。
+20 年後，20 年繳的保單已經繳清，保險公司仍要負擔終身的死亡給付，所以那時準備金必須足以支應全部未來給付；終身繳的保單還有未來保費可以抵用，準備金較低。<a href="ch06.html">第 6 章</a>會算出兩者的差距。</p>
+</div>
+</article>
+<article class="q" id="q5-2">
+<div class="q-meta">
+<h4><a href="#q5-2">練習 5-2</a></h4><span class="q-title">用年金反推保費</span></div>
+<div class="q-text">
+<p>\(\ddot{a}_{x:\overline{10}\vert}=9.0\)，\(i=3\%\)。求 10 年生死合險每 1 元保額的年繳純保費，以及 \(A_{x:\overline{10}\vert}\)。</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>\(d=0.03/1.03=0.029126\)。\(P=1/9.0-0.029126=0.081985\)。\(A_{x:\overline{10}\vert}=1-d\,\ddot{a}=1-0.029126\times9=0.737864\)，驗算 \(0.737864/9=0.081985\)。</p>
+</div>
+</article>
+<article class="q" id="q5-3">
+<div class="q-meta">
+<h4><a href="#q5-3">練習 5-3</a></h4><span class="q-title">營業保費公式</span></div>
+<div class="q-text">
+<p>某商品每 1 元保額的純保費 \(P=0.02\)，新契約費用每年分攤 \(\alpha=0.004\)，維持費用 \(\beta=0.001\)，收費費用 \(\gamma=5\%\)。求營業保費與附加保費占比。</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>\(P'=\dfrac{0.02+0.004+0.001}{1-0.05}=0.026316\)。附加保費 \(=0.006316\)，占營業保費 24.0%。</p>
+</div>
+</article>
+<article class="q" id="q5-4">
+<div class="q-meta">
+<h4><a href="#q5-4">練習 5-4</a></h4><span class="q-title">首年虧損</span></div>
+<div class="q-text">
+<p>用 <a href="#s5-3">5.3 節</a>的例子，估計第一年的現金流（不考慮準備金）：保費收入、佣金、稅費、費用、預期死亡給付各是多少？</p>
+</div>
+<p><button class="toggle" type="button" aria-expanded="false">顯示解答</button></p>
+<div class="sol" hidden="hidden">
+<p>保費 45,793.26；佣金 \(40\%\times45{,}793.26=18{,}317.30\)；稅費 \(3\%=1{,}373.80\)；費用 4,000；預期死亡給付（年底）\(1{,}000{,}000\times q_{40}=527.22\)。
+淨現金流約 \(45{,}793.26-18{,}317.30-1{,}373.80-4{,}000-527.22=21{,}574.94\)。看起來是正的，但保戶繳的保費大部分要存起來支應 20 年後的滿期金，第一年要提存的準備金接近 41,000（<a href="ch06.html">第 6 章</a>），扣掉之後就是虧損。</p>
+</div>
+</article>
+<div class="box sum">
+<div class="bh"><span class="tag">本節總結</span></div>
+<ul>
+<li>等價原則：\(E[L]=0\)，純保費＝給付 APV ÷ 繳費年金 APV；終身壽險 \(P_x=1/\ddot{a}_x-d\)。</li>
+<li>\(\text{Var}(L)=(1+P/d)^2({}^2A-A^2)\)；單一保單的百分位保費遠高於等價保費，風險要靠組合分散。</li>
+<li>營業保費把佣金、稅費、維持費放進等價原則，與保費成比例的費用移項處理；首年佣金造成新契約首年虧損。</li>
+<li>月繳保費的精算差異約 1%，實務係數再反映收費成本與停繳。</li>
+<li>用現時假設重算定價現金流：淨現值為正是 CSM 的來源，為負是虧損性合約；長年期儲蓄型商品對利率高度敏感。</li>
+</ul>
+</div></section>
+<nav class="pager" aria-label="上一頁與下一頁"><a class="prev" href="ch04.html"><small>← 上一章</small>第 4 章　壽險與年金的精算現值</a><a class="next" href="ch06.html"><small>下一章 →</small>第 6 章　責任準備金</a></nav></main>
+<footer class="site-foot"><span>IFRS 17 與 TW-ICS 精算實務｜課程筆記</span></footer>
+<script src="assets/katex/katex.min.js"></script><script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/search.js?v=f3e3338a"></script>
+<script src="assets/glossary.js?v=9d6eaa44"></script>
+<script src="assets/site.js?v=484e1572"></script>
+</body></html>
