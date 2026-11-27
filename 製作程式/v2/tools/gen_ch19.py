@@ -51,6 +51,45 @@ def update_perf(t):
     assert t2 != t, '找不到上半年表現題'
     return t2
 
+# 舊筆記的「第一年末保險負債」題漏了 CSM 計息（第 44(b) 段），改寫
+YEAR1_Q = """:::q 計算
+承上題，假設第一年經驗與預期相同，coverage units 三年平均。第一年末的保險負債是多少？
+>>>
+**中文**　三塊分別更新。履約現金流現值剩兩年，400 除以 1.05 加上 400 除以 1.05 平方，約 743.76。風險調整釋放三分之一，從 60 降到 40。CSM 要先用鎖定利率 5% 計息：50.70 乘 1.05 是 53.24，再釋放三分之一 17.75，剩 35.49。三者相加，第一年末保險負債約 819.25。這一年的保險服務結果是 CSM 釋放 17.75 加 RA 釋放 20，共 37.75；另外有保險財務費用 57.00，是 BEL 利息 54.47 加 CSM 利息 2.54。驗算：1,200 減掉付出的 400、加上財務費用 57.00、減掉服務結果 37.75，剛好是 819.25。沒有投資收益的話，這一年損益是負 19.25；實務上保費拿去投資的收益會抵銷財務費用。
+
+**English**　We update all three blocks. The cash flows now cover two years: 400 over 1.05 plus 400 over 1.05 squared, which is about 743.76. The risk adjustment releases one third, so it goes from 60 to 40. The CSM first accretes interest at the locked-in rate of 5 per cent: 50.70 times 1.05 is 53.24. Then one third is released, 17.75, leaving 35.49. Adding the three gives about 819.25. The insurance service result is the CSM release of 17.75 plus the RA release of 20, so 37.75. There is also an insurance finance expense of 57.00: 54.47 of interest on the BEL plus 2.54 on the CSM. As a check, 1,200 minus the 400 paid, plus 57.00 of finance expense, minus the 37.75 service result, gives 819.25. Without investment income the year shows a loss of about 19.25. In practice the investment return on the premium offsets the finance expense.
+:::
+"""
+
+def fix_year1(t):
+    t2 = re.sub(r':::q 計算\n承上題，假設第一年經驗與預期相同.*?\n:::\n', lambda m: YEAR1_Q, t, count=1, flags=re.S)
+    assert t2 != t, '找不到第一年末題'
+    return t2
+
+# 舊筆記擬答的更正（逐字替換，找不到就報錯）
+FIXES = [
+    ('如果在初始認列或後續衡量時，履約現金流的現值大於剩餘保障負債，這組合約就是虧損組合。',
+     '初始認列時，如果履約現金流量是淨流出（流出現值加風險調整，大於流入現值），這組合約就是虧損性群組；後續期間，與未來服務有關的不利變動超過 CSM 時，也會變成虧損。'),
+    ('A group of contracts is onerous when the present value of the fulfilment cash flows is higher than the remaining coverage liability. When that happens,',
+     'At initial recognition a group is onerous when the fulfilment cash flows are a net outflow: the present value of outflows plus the risk adjustment is more than the present value of inflows. Later, it becomes onerous when unfavourable changes relating to future service are bigger than the CSM. When that happens,'),
+    ('負債變動進 OCI，損益是零，OCI 是負 4%，損益最穩定。',
+     '負債變動進 OCI，損益是零，OCI 是正 4%（負債減少是利益），損益最穩定；但資產的跌價完全沒有反映，權益反而看起來變好。'),
+    ('Profit is zero and OCI is minus four per cent. That is the most stable for profit.',
+     'Profit is zero and OCI is plus four per cent, because the fall in the liability is a gain. That is the most stable for profit, but the fall in asset value is not shown at all, so equity looks better than it really is.'),
+    ('1,200 乘以九分之十二等於 900', '1,200 乘以十二分之九等於 900'),
+    ('這也是為什麼第一題提到的 2022 年升息，經濟上對壽險公司', '這也是為什麼 2022 年升息，經濟上對壽險公司'),
+    ('例如保戶投入 1,000 元，約定保戶分享報酬 80%、公司 20%。會計估計時預期報酬 4%，公司變動收費是 0.2 乘以 40 等於 8。實際報酬是 10%，公司變動收費變成 0.2 乘以 100 等於 20，變動收費增加 12。假設期初 CSM 是 80，當期依 coverage units 釋放 10，則期末 CSM 等於 80 減 10 加 12 等於 82。重點是：即使已經認列了當期利潤，CSM 反而上升，因為資產池表現優於預期的部分屬於未來服務。',
+     '例如保戶投入 1,000 元，約定投資報酬保戶分 80%、公司分 20%。預期報酬 4%，公司預期分到 0.2 乘以 40 等於 8；實際報酬 10%，公司分到 0.2 乘以 100 等於 20。VFA 下公司份額的變動全部調整 CSM，沒有另外計息：這 20 之中，8 是預期的部分（GMM 下會以 CSM 計息呈現），12 是超出預期的市場表現。假設期初 CSM 是 80，先加 20 得到 100，再依 coverage units 釋放，例如本期占一成，釋放 10，期末 CSM 是 90。重點是：市場表現好的部分不直接進損益，而是放進 CSM，隨未來的服務逐期認列（第 13 章）。'),
+    ('Say the policyholder puts in 1,000 and the sharing is eighty per cent to the policyholder and twenty per cent to the company. If the expected return is four per cent, the expected fee is zero point two times forty, which is eight. If the actual return is ten per cent, the actual fee is zero point two times one hundred, which is twenty. So the fee is twelve higher than expected. If the opening CSM is eighty and ten is released for the service this period, the closing CSM is eighty minus ten plus twelve, which is eighty-two. The point is that even after recognising profit for the period, the CSM goes up, because the better-than-expected return relates to future service.',
+     'Say the policyholder puts in 1,000 and the investment return is shared eighty per cent to the policyholder and twenty per cent to the company. With an expected return of four per cent, the company expects zero point two times forty, which is eight. With an actual return of ten per cent, it gets zero point two times one hundred, which is twenty. Under VFA the whole change in the company\'s share adjusts the CSM, and there is no separate interest accretion. Of the twenty, eight is the expected part, which under GMM would show up as interest on the CSM, and twelve is the better-than-expected market performance. If the opening CSM is eighty, it goes up by twenty to one hundred, and then a share is released for this period\'s service, say ten per cent, which is ten. The closing CSM is ninety. The point is that good market performance does not go straight to profit. It goes into the CSM and is recognised as future service is provided.'),
+]
+
+def apply_fixes(t):
+    for a, b in FIXES:
+        assert a in t, '找不到要更正的句子：' + a[:30]
+        t = t.replace(a, b, 1)
+    return t
+
 def tip(body):
     return [fix(m.strip()) for m in re.findall(r'^面試｜(.*?)$', body, re.M)]
 
@@ -64,7 +103,7 @@ parts = ['面試準備的最後一站。題目分成六類：IFRS 17 觀念、�
          '## 19.1 觀念題', qa(s29, '觀念'),
          '即：觀念題要先講結構，再講地位與互動，最後用一句話收尾。',
          '## 19.2 技術與計算題', '這一類題目通常會給紙筆或白板。重點是講清楚每一步在做什麼。',
-         qa(s30, '計算', skip=('風險調整怎麼算',)), RA_FIX,
+         fix_year1(qa(s30, '計算', skip=('風險調整怎麼算',))), RA_FIX,
          '即：計算題的關鍵是說出每一步的會計意義，而不只是數字。',
          '## 19.3 精算與模型題', new_q.strip(),
          '即：精算題要把公式、Excel 作法與 IFRS 17 的用途連起來講。',
@@ -116,5 +155,5 @@ parts = ['面試準備的最後一站。題目分成六類：IFRS 17 觀念、�
 - 政治大學精算數學授課摘要第 1～7 章（2025），張士傑教授——第 3～6 章的符號與修正制、選擇終極表例題
 - 金管會：臺灣壽險業第六回經驗生命表（2021 年起適用）；內政部 110 年簡易生命表——第 3 章''',
          ':::sum\n- 觀念題：結構 → 地位 → 互動，一句話收尾。\n- 計算題：每一步說出會計意義；RA 要能講三種方法與揭露。\n- 精算題：公式、Excel 作法、IFRS 17 用途三者連起來。\n- 時事題：說明數字期間，先講好消息再講保留。\n- 英文：短句、結構化（First, Second, Third）。\n:::']
-(R / 'src' / 'ch19.md').write_text('\n\n'.join(parts) + '\n', encoding='utf-8')
+(R / 'src' / 'ch19.md').write_text(apply_fixes('\n\n'.join(parts) + '\n'), encoding='utf-8')
 print('ok', sum(1 for _ in re.finditer(r'^:::q ', '\n\n'.join(parts), re.M)))

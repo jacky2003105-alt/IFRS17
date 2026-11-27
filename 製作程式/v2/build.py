@@ -234,7 +234,7 @@ def index_body(nq):
         parts += f'<h2 class="part-h" id="{pid}">{E(pname)}<small>第 {a}～{b} 章</small></h2>' + UI.cards(items, blurbs)
     rows = ''.join(f'<tr><td>第 {int(k[2:4])} 章</td><td><a href="ch{k[2:4]}.html#xl-{k}">{E(d["title"])}</a></td>'
                    f'<td><a href="xlsx/{k}.xlsx" download>xlsx</a></td></tr>' for k, d in allsheets.items())
-    xl = ('<section class="sec" id="xl-list"><h2>Excel 練習總覽</h2><p>每個練習都可以直接在網頁上輸入公式、按「檢查答案」，也可以下載 xlsx（含「說明」「練習」「解答」三個工作表）在 Excel 裡做。</p>'
+    xl = ('<section class="sec" id="xl-list"><h2>Excel 練習總覽</h2><p>每個練習都可以直接在網頁上輸入公式、按「檢查答案」，也可以下載 xlsx（含「說明」「練習」「解答」「對答案」四個工作表）在 Excel 裡做，「對答案」會自動判斷每一格對不對。</p>'
           f'<div class="table-wrap"><table><thead><tr><th>章</th><th>練習</th><th>下載</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
     gls = f'<section class="sec" id="glossary"><h2>名詞小辭典</h2><p>正文裡加虛線的名詞，滑過或點一下就會顯示這裡的定義。</p>{GL.glossary_section()}</section>'
     return hero + guide + parts + xl + gls

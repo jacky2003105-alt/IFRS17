@@ -35,7 +35,7 @@
 | 複製貼上 | <span class="kbd">Ctrl</span>＋<span class="kbd">C</span>／<span class="kbd">V</span>；貼到較大的範圍會重複貼滿 |
 | 顯示公式 | <span class="kbd">Ctrl</span>＋<span class="kbd">`</span>，或「顯示公式」 |
 | 檢查 | 「檢查答案」把每一格和參考解比對；「提示」顯示目前格子的提示；「顯示解答」直接填入參考公式 |
-| 下載 | 「下載 xlsx」：Excel 檔有「說明」「練習」「解答」三個工作表，解答已重算過 |
+| 下載 | 「下載 xlsx」：Excel 檔有「說明」「練習」「解答」「對答案」四個工作表。在「練習」填好公式後，「對答案」會逐格和參考答案比對（誤差 0.01% 以內算正確），最上面顯示答對幾格 |
 
 支援的函數包括 SUM、SUMPRODUCT、NPV、PV、FV、PMT、RATE、IRR、INDEX、MATCH、VLOOKUP、IF、MAX、MIN、EXP、LN、SQRT、NORM.S.INV、NORM.S.DIST 等。你的輸入會存在這台電腦的瀏覽器裡，重新整理不會消失；按「重設」回到初始狀態。
 

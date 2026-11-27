@@ -54,7 +54,8 @@ const TITLES = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'titles.json'
       main.querySelectorAll('.xl-wrap, .table-wrap, pre').forEach(fit);
       main.querySelectorAll('.katex-display').forEach(d => { fit(d); const k = d.querySelector(':scope > .katex'); if (k) fit(k); });
       // 展示式：以 .katex-html 的實際寬度為準再縮一次（.katex 自己捲動時 scrollWidth 量不到）
-      main.querySelectorAll('.katex-display').forEach(d => { const h = d.querySelector('.katex-html'), k = d.querySelector('.katex'); if (!h || !k) return; const w = h.getBoundingClientRect().width, W = d.clientWidth; if (W > 0 && w > W + 2) { k.style.zoom = (W / w * 0.98).toFixed(4); k.style.overflow = 'visible'; } });
+      // 列印時字型度量和螢幕略有不同，接近滿版的展示式再留 12% 餘裕，避免右緣被裁切
+      main.querySelectorAll('.katex-display').forEach(d => { const h = d.querySelector('.katex-html'), k = d.querySelector('.katex'); if (!h || !k) return; const bs = [...h.querySelectorAll(':scope > .base, :scope > .tag')].map(e => e.getBoundingClientRect()); if (!bs.length) return; const w = Math.max(...bs.map(r => r.right)) - Math.min(...bs.map(r => r.left)), W = d.clientWidth; if (W > 0 && w > W * 0.88) { k.style.zoom = ((parseFloat(k.style.zoom) || 1) * W * 0.88 / w).toFixed(4); k.style.overflow = 'visible'; } });
       // 5. 量每一頁的高度（px）
       return [...document.querySelectorAll('.pdf-unit')].map(d => d.getBoundingClientRect().height);
     }, qmode);

@@ -73,9 +73,9 @@
 :::q 精算
 TW-ICS 的利率風險資本怎麼算？為什麼它是台灣壽險業最大的風險資本？
 >>>
-**中文**　用壓力情境法：對利率加壓，重新計算資產與負債的現值，淨資產減少的金額就是利率風險資本。台灣壽險業負債存續期間比資產長，負債的金額存續期間大於資產，利率下降時負債增加得比資產多。例如債券 8,000（存續期間 9）、負債 8,700（存續期間 14），利率下降 1% 淨資產減少約 498。縮小存續期間缺口是提高資本適足率最有效的方法（第 16、17 章）。
+**中文**　用壓力情境法：對利率加壓，重新計算資產與負債的現值，淨資產減少的金額就是利率風險資本。計算方法說明的正式作法是每個幣別三種曲線情境（均值回歸、水平上升、水平下降），曲線形狀用 Nelson–Siegel 的水準、斜率、曲率三個因子描述，幣別之間以相關係數 0.75 模擬合計到 99.5%。台灣壽險業負債存續期間比資產長，負債的金額存續期間大於資產，利率下降時負債增加得比資產多。例如債券 8,000（存續期間 9）、負債 8,700（存續期間 14），利率下降 1% 淨資產減少約 498。縮小存續期間缺口是提高資本適足率最有效的方法（第 16、17 章）。
 
-**English**　It is a stress test: shock the interest rate curve, revalue assets and liabilities, and the fall in net assets is the capital charge. Taiwanese life insurers have liabilities that are longer than their assets, so when rates fall the liabilities rise more than the assets. With bonds of 8,000 at duration 9 and liabilities of 8,700 at duration 14, a one per cent fall cuts net assets by about 498. Closing the duration gap is the most effective way to raise the ratio.
+**English**　It is a stress test: shock the interest rate curve, revalue assets and liabilities, and the fall in net assets is the capital charge. Under the official method each currency has three curve scenarios, mean reversion, level up and level down, built on the Nelson–Siegel level, slope and curvature factors, and the currencies are combined by simulation with a correlation of 0.75 at the 99.5 per cent level. Taiwanese life insurers have liabilities that are longer than their assets, so when rates fall the liabilities rise more than the assets. With bonds of 8,000 at duration 9 and liabilities of 8,700 at duration 14, a one per cent fall cuts net assets by about 498. Closing the duration gap is the most effective way to raise the ratio.
 :::
 
 :::q 精算
